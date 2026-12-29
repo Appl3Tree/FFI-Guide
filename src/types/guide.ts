@@ -24,7 +24,7 @@ export interface GuidePreferences {
 }
 
 export interface PersistedGuideState {
-  version: 2;
+  schemaVersion: 2;
   guideSlug: 'ff1';
   checked: Record<string, boolean>;
   preferences: GuidePreferences;
@@ -78,6 +78,7 @@ export interface InlineShopBuy {
 
 export interface InlineShopStop {
   town: string;
+  targetShopId?: string;
   shopKinds: string;
   recommendedBuys: readonly InlineShopBuy[];
   tip?: string;
@@ -126,20 +127,47 @@ export interface WalkthroughStep {
   checkId: string;
 }
 
+export interface BestiaryDrop {
+  item: string;
+  rate: string;
+}
+
 export interface BestiaryEntry {
   no: string;
   id: string;
   name: string;
   spoilerName?: string;
   hp: string;
+  exp: number;
+  gil: number;
+  attack: number;
+  defense: number;
   locations: string;
   weaknesses: string;
-  resistances: string;
+  elementalResistances: string;
+  statusImmunities: string;
+  drops: readonly BestiaryDrop[];
   notes: string;
   isBoss?: boolean;
   isRare?: boolean;
   rareRate?: string;
   act: 1 | 2 | 3 | 4;
+}
+
+export type ItemCatalogCategory = 'weapon' | 'armor' | 'consumable' | 'key-item';
+
+export interface ItemEncyclopediaEntry {
+  id: string;
+  name: string;
+  category: ItemCatalogCategory;
+  subCategory: string;
+  stats: string;
+  cost: string;
+  classes?: string;
+  effect: string;
+  sources: string;
+  droppedByNos: readonly string[];
+  castsSpell?: string;
 }
 
 export interface MagicSpell {
@@ -168,6 +196,7 @@ export interface TownShopEntry {
 export interface ChestLocation {
   id: string;
   name: string;
+  spoilerName?: string;
   act: 1 | 2 | 3 | 4;
   chestCount: number;
   mysticKeyCount: number;

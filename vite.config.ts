@@ -49,6 +49,15 @@ export default defineConfig(({ command, mode }) => {
             ) {
               return 'vendor';
             }
+            if (id.includes('node_modules/firebase/') || id.includes('node_modules/@firebase/')) {
+              return 'firebase';
+            }
+            if (id.includes('/src/data/itemsEncyclopedia.ts')) {
+              return 'encyclopedia-items';
+            }
+            if (id.includes('/src/data/bestiary.ts')) {
+              return 'encyclopedia-bestiary';
+            }
           },
         },
       },
