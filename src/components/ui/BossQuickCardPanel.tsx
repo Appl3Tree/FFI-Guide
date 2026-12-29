@@ -84,6 +84,44 @@ export function BossQuickCardPanel({
         <p className="leading-relaxed text-ink-secondary">
           <strong className="text-ink">Tactics:</strong> {boss.tactics}
         </p>
+
+        {boss.aiBreakdown && boss.aiBreakdown.length > 0 && (
+          <div className="ff-panel space-y-2 p-2.5">
+            <p className="font-display text-xs font-bold text-ink">
+              Pixel Remaster Random AI Roll Table
+            </p>
+            <div className="w-full overflow-x-auto">
+              <table className="w-full min-w-[380px] border-collapse text-left text-[11px]">
+                <thead>
+                  <tr className="border-b ff-divider font-mono text-ink-muted">
+                    <th scope="col" className="pb-1 pr-2 font-semibold">Action</th>
+                    <th scope="col" className="pb-1 pr-2 font-semibold">PR Roll</th>
+                    <th scope="col" className="pb-1 font-semibold">Notes</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y ff-divider">
+                  {boss.aiBreakdown.map((row) => (
+                    <tr key={`${boss.id}-ai-${row.action}`}>
+                      <th scope="row" className="py-1 pr-2 font-semibold text-ink">
+                        {row.action}
+                      </th>
+                      <td className="whitespace-nowrap py-1 pr-2 font-mono font-bold text-gold">
+                        {row.chance}
+                      </td>
+                      <td className="py-1 text-ink-secondary">{row.note ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {boss.legacyCycleNote && (
+              <p className="text-[11px] leading-relaxed text-ink-muted">
+                <strong className="text-ink-secondary">Legacy Comparison:</strong>{' '}
+                {boss.legacyCycleNote}
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

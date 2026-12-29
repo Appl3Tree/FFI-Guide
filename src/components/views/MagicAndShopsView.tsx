@@ -1,6 +1,6 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Coins, Search, ShoppingBag, Sparkles, Star } from 'lucide-react';
+import { BedDouble, Coins, HeartPulse, Search, ShoppingBag, Sparkles, Star } from 'lucide-react';
 import { MAGIC_SPELLS, TOWN_SHOPS } from '../../data/magicAndShops';
 import type { GuidePlatform } from '../../types/guide';
 import { CheckBoxRow } from '../ui/CheckBoxRow';
@@ -119,6 +119,9 @@ export function MagicAndShopsView({
     for (const shop of TOWN_SHOPS) {
       const parts = [
         shop.town,
+        shop.serviceNote ?? '',
+        shop.innCost !== null ? `inn ${shop.innCost}` : 'no inn',
+        shop.sanctuaryCost !== null ? `sanctuary church ${shop.sanctuaryCost}` : 'no sanctuary',
         ...shop.weapons.map((w) => w.name),
         ...shop.armor.map((a) => a.name),
         ...shop.items.map((it) => it.name),
@@ -161,7 +164,7 @@ export function MagicAndShopsView({
               Magic Grimoire &amp; Town Shops
             </h1>
             <p className="text-xs text-blue-100 sm:text-sm">
-              All 64 White &amp; Black spells (Lv.1–8) and all 8 town inventories at verified Pixel Remaster Gil prices.
+              All 64 White &amp; Black spells (Lv.1–8), all 8 towns plus Desert Caravan tonics, and verified Inn &amp; Sanctuary prices.
             </p>
           </div>
 
@@ -198,7 +201,7 @@ export function MagicAndShopsView({
               className={`ff-rail-btn ${activeTab === 'shops' ? 'ff-rail-btn-active' : ''}`}
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-              <span>8 Town Shops</span>
+              <span>9 Shops &amp; Services</span>
             </button>
           </div>
         </div>
@@ -413,14 +416,17 @@ export function MagicAndShopsView({
           aria-labelledby="magic-tab-shops"
           className="space-y-4"
         >
-          <div className="ff-window p-4 text-xs leading-relaxed text-ink-secondary">
+          <div className="ff-window space-y-1.5 p-4 text-xs leading-relaxed text-ink-secondary">
             <p className="flex items-center gap-1.5 font-display text-sm font-bold text-ink">
               <Coins className="h-4 w-4 text-gold" aria-hidden="true" />
-              <span>Universal Item Shop Stock (Cornelia, Pravoka, Elfheim, Crescent Lake, Gaia, Onrac)</span>
+              <span>Universal Item Shop Stock &amp; Caravan Battle Tonics</span>
             </p>
-            <p className="mt-1">
-              Potion (40) · Hi-Potion (150) · Ether (150) · Phoenix Down (500) · Antidote (50) · Eye Drops (50) · Echo Grass (50) · Gold Needle (500) · Remedy (1,500) · Sleeping Bag (50) · Tent (160) · Cottage (2,000).{' '}
-              <strong className="text-ink">Melmond and Lufenia have no Item Shop.</strong>
+            <p>
+              <strong className="text-ink">All 6 Town Item Shops</strong> (Cornelia, Pravoka, Elfheim, Crescent Lake, Gaia, Onrac): Potion (40) · Hi-Potion (150) · Ether (150) · Phoenix Down (500) · Antidote (50) · Eye Drops (50) · Echo Grass (50) · Gold Needle (500) · Remedy (1,500) · Sleeping Bag (50) · Tent (160) · Cottage (2,000).{' '}
+              <strong className="text-ink">Melmond &amp; Lufenia have no Item Shop.</strong>
+            </p>
+            <p>
+              <strong className="text-ink">Desert Caravan</strong> (western desert NW of Onrac): first visit sells <strong className="text-ink">Bottled Faerie (40,000 G)</strong>; re-talking unlocks <strong className="text-ink">Strength Tonic (1,000)</strong>, <strong className="text-ink">Giant&apos;s Tonic (1,500)</strong>, <strong className="text-ink">Protect Drink (1,000)</strong>, and <strong className="text-ink">Speed Drink (1,000)</strong>.
             </p>
           </div>
 
@@ -432,12 +438,30 @@ export function MagicAndShopsView({
                 highlightId === shop.id ? 'ff-target-highlight' : ''
               }`}
             >
-              <div className="ff-window-header flex items-center justify-between px-4 py-3">
+              <div className="ff-window-header flex flex-wrap items-center justify-between gap-2 px-4 py-3">
                 <h2 className="font-display text-base font-bold text-white">{shop.town}</h2>
-                <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-xs text-amber-200">
-                  Act {shop.act}
-                </span>
+                <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+                  <span className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-0.5 text-blue-100">
+                    <BedDouble className="h-3.5 w-3.5 text-amber-200" aria-hidden="true" />
+                    <span>Inn: {shop.innCost !== null ? `${shop.innCost} G` : 'None'}</span>
+                  </span>
+                  <span className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-0.5 text-blue-100">
+                    <HeartPulse className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
+                    <span>
+                      Sanctuary: {shop.sanctuaryCost !== null ? `${shop.sanctuaryCost} G` : 'None'}
+                    </span>
+                  </span>
+                  <span className="rounded bg-white/10 px-2 py-0.5 text-amber-200">
+                    Act {shop.act}
+                  </span>
+                </div>
               </div>
+
+              {shop.serviceNote && (
+                <div className="ff-panel-muted mx-4 mt-3 px-3 py-2 text-xs text-ink-secondary">
+                  <strong className="text-ink">Town Services Note:</strong> {shop.serviceNote}
+                </div>
+              )}
 
               <div className="grid gap-4 p-4 md:grid-cols-2 lg:grid-cols-3">
                 {shop.weapons.length > 0 && (

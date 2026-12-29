@@ -55,6 +55,12 @@ export interface SyncConflict {
   onlyCloudIds: string[];
 }
 
+export interface BossAiAction {
+  action: string;
+  chance: string;
+  note?: string;
+}
+
 export interface BossQuickCard {
   id: string;
   bestiaryNo: string;
@@ -67,6 +73,8 @@ export interface BossQuickCard {
   killMoveWarning: string;
   tactics: string;
   recovery: RecoveryStatus;
+  aiBreakdown?: readonly BossAiAction[];
+  legacyCycleNote?: string;
 }
 
 export interface InlineShopBuy {
@@ -186,6 +194,9 @@ export interface TownShopEntry {
   id: string;
   town: string;
   act: 1 | 2 | 3 | 4;
+  innCost: number | null;
+  sanctuaryCost: number | null;
+  serviceNote?: string;
   weapons: readonly { name: string; cost: number; note?: string }[];
   armor: readonly { name: string; cost: number; note?: string }[];
   items: readonly { name: string; cost: number; note?: string }[];
@@ -211,8 +222,45 @@ export interface SpellCastingGear {
   name: string;
   kind: 'Weapon' | 'Armor' | 'Shield' | 'Helm' | 'Gauntlet';
   castsSpell: string;
+  spellTarget: string;
+  spellEffect: string;
+  eligibleClasses: string;
   location: string;
   tip: string;
+}
+
+export interface JobInitialStats {
+  hp: number;
+  str: number;
+  agi: number;
+  int: number;
+  sta: number;
+  lck: number;
+}
+
+export interface JobSpellTierAccess {
+  level: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  school: 'white' | 'black';
+  baseSpells: readonly string[];
+  promotedOnlySpells: readonly string[];
+  excludedSpells: readonly string[];
+}
+
+export interface JobSpellAccessMatrix {
+  summary: string;
+  canCastBase: boolean;
+  canCastPromoted: boolean;
+  tiers: readonly JobSpellTierAccess[];
+}
+
+export interface JobMpCharges {
+  perTier: readonly [number, number, number, number, number, number, number, number];
+  note: string;
+}
+
+export interface JobEquipAccess {
+  base: readonly string[];
+  promotedOnly: readonly string[];
 }
 
 export interface JobClassEntry {
@@ -224,6 +272,28 @@ export interface JobClassEntry {
   weaknesses: string;
   magicAccess: string;
   endgameGear: string;
+  initialStats: JobInitialStats;
+  promotionChanges: string;
+  spellAccessMatrix: JobSpellAccessMatrix;
+  maxMpCharges: JobMpCharges;
+  equippableWeapons: JobEquipAccess;
+  equippableArmor: JobEquipAccess;
+}
+
+export interface MonkFormulaEntry {
+  id: string;
+  metric: string;
+  monkFormula: string;
+  masterFormula: string;
+  tacticalNote: string;
+}
+
+export interface PrMechanicEntry {
+  id: string;
+  title: string;
+  category: 'Magic' | 'Combat & AI' | 'Exploration & Shops' | 'Progression';
+  prBehavior: string;
+  comparisonNote: string;
 }
 
 export interface PartyPreset {
@@ -246,12 +316,19 @@ export interface AchievementEntry {
   tip: string;
 }
 
+export interface EditionDeltaComparisonRow {
+  label: string;
+  legacyValue: string;
+  pixelRemasterValue: string;
+}
+
 export interface EditionDeltaEntry {
   id: string;
   title: string;
   editions: string;
   pixelRemasterStatus: string;
   details: string;
+  comparisonTable?: readonly EditionDeltaComparisonRow[];
 }
 
 export interface SearchResultItem {

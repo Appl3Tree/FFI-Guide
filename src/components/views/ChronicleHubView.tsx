@@ -375,7 +375,7 @@ export function ChronicleHubView({
             aria-label="Spells tracked"
           />
           <p className="text-xs text-ink-muted">
-            32 White + 32 Black Vancian spells plus all 8 town shop inventories at verified PR Gil prices.
+            32 White + 32 Black Vancian spells, all 8 towns + Desert Caravan tonics, and Inn/Sanctuary prices.
           </p>
         </button>
 

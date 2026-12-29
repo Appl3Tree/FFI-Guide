@@ -47,6 +47,8 @@ const {
   CHEST_LOCATION_BY_ID,
   SPELL_CASTING_GEAR,
   JOB_CLASSES,
+  MONK_UNARMED_FORMULAS,
+  PR_CORE_MECHANICS,
   PARTY_PRESETS,
 } = equipMod;
 const { ACHIEVEMENTS, ACHIEVEMENT_BY_ID, EDITION_DELTAS } = achMod;
@@ -103,9 +105,23 @@ assert.equal(BESTIARY_BY_NO['001'].name, 'Goblin');
 assert.equal(BESTIARY_BY_NO['097'].hp, '148');
 assert.equal(BESTIARY_BY_NO['118'].name, 'Warmech');
 assert.equal(BESTIARY_BY_NO['118'].isRare, true);
+assert.ok(
+  BESTIARY_BY_NO['118'].notes.includes('48.08%') && BESTIARY_BY_NO['118'].notes.includes('3.85%'),
+  'Warmech (#118) notes must include PR 48.08% Attack/Nuke and 3.85% Flee AI rolls',
+);
 assert.equal(BESTIARY_BY_NO['123'].name, 'Iron Golem');
+assert.ok(
+  BESTIARY_BY_NO['123'].notes.includes('7%') && BESTIARY_BY_NO['123'].notes.includes('6%'),
+  'Iron Golem (#123) notes must include 7% single + 6% double = 13% PR split',
+);
 assert.equal(BESTIARY_BY_NO['128'].spoilerName, 'Chaos');
 assert.equal(BESTIARY_BY_NO['128'].hp, '20,000');
+for (const token of ['40%', '10%', '6%', '5%', '2%', 'Earthquake']) {
+  assert.ok(
+    BESTIARY_BY_NO['128'].notes.includes(token),
+    `Final Boss (#128) notes missing PR random AI token '${token}'`,
+  );
+}
 
 // 1b. Items & Equipment Encyclopedia (>= 100 entries across all 4 categories + bidirectional drops)
 assert.ok(
@@ -162,7 +178,17 @@ for (const entry of BESTIARY) {
   }
 }
 
-// Verify all 12 spell-casting gear items exist in ITEMS_ENCYCLOPEDIA with matching castsSpell
+// Gate 0: Flame Sword must carry Fire element + Undead & Regenerative Slayer tags
+const flameSword = ITEM_BY_ID['item-weapon-flame-sword'];
+assert.ok(flameSword, 'Missing item-weapon-flame-sword in ITEMS_ENCYCLOPEDIA');
+assert.ok(
+  flameSword.effect.includes('Fire') &&
+    flameSword.effect.includes('Undead') &&
+    flameSword.effect.includes('Regenerative'),
+  `Flame Sword effect missing Fire / Undead / Regenerative Slayer tags: '${flameSword.effect}'`,
+);
+
+// Verify all 12 spell-casting gear items exist in ITEMS_ENCYCLOPEDIA with matching castsSpell, effect & classes
 for (const gear of SPELL_CASTING_GEAR) {
   const encItem = itemByName.get(gear.name);
   assert.ok(encItem, `Spell-casting gear '${gear.name}' missing from ITEMS_ENCYCLOPEDIA`);
@@ -170,6 +196,19 @@ for (const gear of SPELL_CASTING_GEAR) {
     encItem.castsSpell,
     gear.castsSpell,
     `castsSpell mismatch for '${gear.name}': encyclopedia='${encItem.castsSpell}' vs gear='${gear.castsSpell}'`,
+  );
+  assert.ok(
+    typeof gear.spellTarget === 'string' && gear.spellTarget.trim().length > 0,
+    `Spell-casting gear '${gear.name}' missing spellTarget`,
+  );
+  assert.ok(
+    typeof gear.spellEffect === 'string' && gear.spellEffect.trim().length > 0,
+    `Spell-casting gear '${gear.name}' missing spellEffect`,
+  );
+  assert.equal(
+    gear.eligibleClasses,
+    encItem.classes,
+    `eligibleClasses mismatch for '${gear.name}': gear='${gear.eligibleClasses}' vs encyclopedia='${encItem.classes}'`,
   );
 }
 
@@ -220,10 +259,45 @@ for (let i = 0; i < WALKTHROUGH_STEPS.length; i += 1) {
 assert.equal(runningChests, 249, `Expected 249 total chests across WALKTHROUGH_STEPS, got ${runningChests}`);
 assert.equal(linkedChestLocations.size, 17, `Expected all 17 chest locations linked in walkthrough, got ${linkedChestLocations.size}`);
 
-// 4. Magic spells (64 = 32 White + 32 Black, exactly 3 recommended per tier) & 8 town shops
+// 4. Magic spells (64 = 32 White + 32 Black, exactly 3 recommended per tier) & 9 shops (8 towns + Caravan)
 assert.equal(MAGIC_SPELLS.length, 64, `Expected 64 spells, got ${MAGIC_SPELLS.length}`);
-assert.equal(TOWN_SHOPS.length, 8, `Expected 8 town shops, got ${TOWN_SHOPS.length}`);
+assert.equal(TOWN_SHOPS.length, 9, `Expected 9 shops (8 towns + Caravan), got ${TOWN_SHOPS.length}`);
 const shopByTown = Object.fromEntries(TOWN_SHOPS.map((s) => [s.town, s]));
+const shopById = Object.fromEntries(TOWN_SHOPS.map((s) => [s.id, s]));
+
+// Gate 0: Caravan post-Bottled Faerie Battle Tonics & verified Inn/Sanctuary service costs
+const caravanShop = shopById['shop-caravan'];
+assert.ok(caravanShop, 'Gate 0 FAIL: Caravan shop (shop-caravan) missing from TOWN_SHOPS');
+const expectedCaravanTonics = [
+  ['Strength Tonic', 1000],
+  ["Giant's Tonic", 1500],
+  ['Protect Drink', 1000],
+  ['Speed Drink', 1000],
+];
+for (const [tonicName, expectedCost] of expectedCaravanTonics) {
+  const found = caravanShop.items.find((it) => it.name === tonicName);
+  assert.ok(found, `Caravan shop missing '${tonicName}'`);
+  assert.equal(found.cost, expectedCost, `Caravan '${tonicName}' cost mismatch: got ${found.cost}`);
+}
+
+const expectedServices = {
+  Cornelia: [30, 40],
+  Pravoka: [50, 80],
+  Elfheim: [100, 200],
+  Melmond: [100, null],
+  'Crescent Lake': [200, 400],
+  Onrac: [300, 750],
+  Gaia: [500, 750],
+  Caravan: [null, null],
+  Lufenia: [null, null],
+};
+for (const [townName, [expectedInn, expectedSanctuary]] of Object.entries(expectedServices)) {
+  const shop = shopByTown[townName];
+  assert.ok(shop, `Missing shop entry for ${townName}`);
+  assert.equal(shop.innCost, expectedInn, `${townName} innCost mismatch`);
+  assert.equal(shop.sanctuaryCost, expectedSanctuary, `${townName} sanctuaryCost mismatch`);
+}
+
 for (const school of ['white', 'black']) {
   for (let level = 1; level <= 8; level += 1) {
     const tierSpells = MAGIC_SPELLS.filter((s) => s.school === school && s.level === level);
@@ -232,6 +306,9 @@ for (const school of ['white', 'black']) {
     assert.equal(recCount, 3, `Expected 3 recommended ${school} Lv.${level} spells, got ${recCount}`);
   }
 }
+const spellBySchoolLevelName = new Map(
+  MAGIC_SPELLS.map((s) => [`${s.school}:${s.level}:${s.name}`, s]),
+);
 for (const spell of MAGIC_SPELLS) {
   assert.equal(SPELL_BY_ID[spell.id], spell, `SPELL_BY_ID missing ${spell.id}`);
   if (spell.recommended) {
@@ -247,9 +324,76 @@ for (const spell of MAGIC_SPELLS) {
   assert.equal(shopEntry.cost, spell.cost, `Price mismatch for '${spell.name}' in ${spell.town}`);
 }
 
-// 5. Spell-casting gear (12), Job classes (6), Party presets (4)
+// 5. Spell-casting gear (12), Job classes (6) with Gate 0 structured matrices, Party presets (4)
 assert.equal(SPELL_CASTING_GEAR.length, 12, `Expected 12 spell-casting gear items, got ${SPELL_CASTING_GEAR.length}`);
 assert.equal(JOB_CLASSES.length, 6, `Expected 6 job classes, got ${JOB_CLASSES.length}`);
+assert.ok(MONK_UNARMED_FORMULAS.length >= 6, `Expected >= 6 MONK_UNARMED_FORMULAS, got ${MONK_UNARMED_FORMULAS.length}`);
+assert.ok(PR_CORE_MECHANICS.length >= 8, `Expected >= 8 PR_CORE_MECHANICS, got ${PR_CORE_MECHANICS.length}`);
+
+for (const job of JOB_CLASSES) {
+  // Initial stats
+  assert.ok(job.initialStats, `Job ${job.id} missing initialStats`);
+  for (const statKey of ['hp', 'str', 'agi', 'int', 'sta', 'lck']) {
+    const val = job.initialStats[statKey];
+    assert.ok(
+      typeof val === 'number' && Number.isInteger(val) && val > 0,
+      `Job ${job.id} invalid initialStats.${statKey}: ${val}`,
+    );
+  }
+  assert.ok(
+    typeof job.promotionChanges === 'string' && job.promotionChanges.trim().length > 0,
+    `Job ${job.id} missing promotionChanges`,
+  );
+
+  // Structured spellAccessMatrix
+  assert.ok(job.spellAccessMatrix, `Gate 0 FAIL: Job ${job.id} missing spellAccessMatrix`);
+  assert.ok(
+    typeof job.spellAccessMatrix.summary === 'string' && job.spellAccessMatrix.summary.trim().length > 0,
+    `Job ${job.id} missing spellAccessMatrix.summary`,
+  );
+  assert.ok(Array.isArray(job.spellAccessMatrix.tiers), `Job ${job.id} spellAccessMatrix.tiers must be an array`);
+  if (job.spellAccessMatrix.canCastPromoted) {
+    assert.ok(job.spellAccessMatrix.tiers.length > 0, `Casting job ${job.id} must declare spellAccessMatrix.tiers`);
+  }
+  for (const tier of job.spellAccessMatrix.tiers) {
+    const allTierSpells = [...tier.baseSpells, ...tier.promotedOnlySpells, ...tier.excludedSpells];
+    assert.equal(
+      allTierSpells.length,
+      4,
+      `Job ${job.id} ${tier.school} Lv.${tier.level} must partition all 4 spells in tier, got ${allTierSpells.length}`,
+    );
+    for (const spName of allTierSpells) {
+      assert.ok(
+        spellBySchoolLevelName.has(`${tier.school}:${tier.level}:${spName}`),
+        `Job ${job.id} spellAccessMatrix references unknown ${tier.school} Lv.${tier.level} spell '${spName}'`,
+      );
+    }
+  }
+
+  // Max MP charges 8-tuple
+  assert.ok(job.maxMpCharges && Array.isArray(job.maxMpCharges.perTier) && job.maxMpCharges.perTier.length === 8, `Job ${job.id} invalid maxMpCharges.perTier`);
+  for (const cap of job.maxMpCharges.perTier) {
+    assert.ok(Number.isInteger(cap) && cap >= 0 && cap <= 9, `Job ${job.id} invalid MP cap ${cap}`);
+  }
+
+  // Structured equippableWeapons & equippableArmor verified against ITEMS_ENCYCLOPEDIA
+  assert.ok(job.equippableWeapons, `Gate 0 FAIL: Job ${job.id} missing equippableWeapons`);
+  assert.ok(Array.isArray(job.equippableWeapons.base) && Array.isArray(job.equippableWeapons.promotedOnly));
+  assert.ok(job.equippableWeapons.base.length > 0, `Job ${job.id} must have >= 1 base weapon`);
+  for (const wName of [...job.equippableWeapons.base, ...job.equippableWeapons.promotedOnly]) {
+    const wItem = itemByName.get(wName);
+    assert.ok(wItem && wItem.category === 'weapon', `Job ${job.id} unknown weapon '${wName}'`);
+  }
+
+  assert.ok(job.equippableArmor, `Gate 0 FAIL: Job ${job.id} missing equippableArmor`);
+  assert.ok(Array.isArray(job.equippableArmor.base) && Array.isArray(job.equippableArmor.promotedOnly));
+  assert.ok(job.equippableArmor.base.length > 0, `Job ${job.id} must have >= 1 base armor`);
+  for (const aName of [...job.equippableArmor.base, ...job.equippableArmor.promotedOnly]) {
+    const aItem = itemByName.get(aName);
+    assert.ok(aItem && aItem.category === 'armor', `Job ${job.id} unknown armor '${aName}'`);
+  }
+}
+
 assert.equal(PARTY_PRESETS.length, 4, `Expected 4 party presets, got ${PARTY_PRESETS.length}`);
 for (const preset of PARTY_PRESETS) {
   assert.equal(preset.composition.length, 4, `Preset ${preset.id} must have 4 party slots`);
@@ -271,6 +415,11 @@ assert.deepEqual(gradeCounts, { Platinum: 1, Gold: 7, Silver: 6, Bronze: 10 });
 assert.equal(xboxCount, 23, `Expected 23 Xbox achievements (omitting Master of I), got ${xboxCount}`);
 assert.equal(ACHIEVEMENT_BY_ID['ach-master-of-i'].xboxIncluded, false);
 assert.ok(EDITION_DELTAS.length >= 6, `Expected verified GBA/PSP edition deltas, got ${EDITION_DELTAS.length}`);
+const puzzleDelta = EDITION_DELTAS.find((d) => d.id === 'delta-15-puzzle');
+assert.ok(
+  puzzleDelta && Array.isArray(puzzleDelta.comparisonTable) && puzzleDelta.comparisonTable.length >= 4,
+  'delta-15-puzzle must include structured legacy timed prize tier comparison table vs PR no-timer/no-prize',
+);
 
 // 7. Progress IDs uniqueness & playstyle monotonicity
 const uniqueProgressIds = new Set(ALL_PROGRESS_IDS);
@@ -287,5 +436,5 @@ assert.ok(
 );
 
 console.log(
-  `[audit-data] PASS — 18 steps (249 chests), 17 chest locations (249 chests / 27 Mystic Key), 128 bestiary (${totalBestiaryDrops} drops), ${ITEMS_ENCYCLOPEDIA.length} encyclopedia items (${itemCategoryCounts.weapon} weapons / ${itemCategoryCounts.armor} armor / ${itemCategoryCounts.consumable} consumables / ${itemCategoryCounts['key-item']} key items), 64 spells (48 recommended) across 8 shops, 12 spell gear, 6 jobs, 4 presets, 24 achievements (23 Xbox), ${ALL_PROGRESS_IDS.length} unique progress IDs.`,
+  `[audit-data] PASS — 18 steps (249 chests), 17 chest locations (249 chests / 27 Mystic Key), 128 bestiary (${totalBestiaryDrops} drops), ${ITEMS_ENCYCLOPEDIA.length} encyclopedia items (${itemCategoryCounts.weapon} weapons / ${itemCategoryCounts.armor} armor / ${itemCategoryCounts.consumable} consumables / ${itemCategoryCounts['key-item']} key items), 64 spells (48 recommended) across 9 shops (8 towns + Caravan w/ Inn & Sanctuary), 12 enriched spell gear, 6 structured jobs (spell/weapon/armor matrices + ${MONK_UNARMED_FORMULAS.length} Monk formulas + ${PR_CORE_MECHANICS.length} PR mechanics), 4 presets, 24 achievements (23 Xbox), ${ALL_PROGRESS_IDS.length} unique progress IDs.`,
 );

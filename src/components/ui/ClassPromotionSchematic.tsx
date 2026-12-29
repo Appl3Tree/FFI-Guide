@@ -39,7 +39,7 @@ const DEFAULT_ROWS: readonly PromotionRow[] = [
   {
     id: 'monk',
     starter: 'Monk',
-    starterNote: 'Bare-Handed DPS from Lv 11+',
+    starterNote: 'Bare-Handed DPS from Lv 10+',
     promoted: 'Master',
     milestone: '2x M.Def Gain',
     perk: 'Top Unarmed Crits · Ribbon + Protect Ring Only',

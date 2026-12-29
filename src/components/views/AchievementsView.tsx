@@ -288,6 +288,32 @@ export function AchievementsView({
                 {delta.editions} · PR: {delta.pixelRemasterStatus}
               </p>
               <p className="text-xs leading-relaxed text-ink-secondary">{delta.details}</p>
+              {delta.comparisonTable && delta.comparisonTable.length > 0 && (
+                <div className="w-full overflow-x-auto rounded border ff-divider pt-0.5">
+                  <table className="w-full min-w-[360px] border-collapse text-left text-[11px]">
+                    <thead>
+                      <tr className="ff-panel-muted border-b ff-divider font-mono text-ink">
+                        <th scope="col" className="px-2 py-1.5 font-bold">Tier / Action</th>
+                        <th scope="col" className="px-2 py-1.5 font-bold">Legacy (GBA / PSP / NES)</th>
+                        <th scope="col" className="px-2 py-1.5 font-bold">Pixel Remaster</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y ff-divider">
+                      {delta.comparisonTable.map((row) => (
+                        <tr key={`${delta.id}-row-${row.label}`}>
+                          <th scope="row" className="px-2 py-1.5 font-semibold text-ink">
+                            {row.label}
+                          </th>
+                          <td className="px-2 py-1.5 text-ink-secondary">{row.legacyValue}</td>
+                          <td className="px-2 py-1.5 font-mono font-semibold text-gold">
+                            {row.pixelRemasterValue}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </article>
           ))}
         </div>

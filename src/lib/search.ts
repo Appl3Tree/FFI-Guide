@@ -140,17 +140,21 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
     const inventoryNames = [
       ...shop.weapons.map((w) => w.name),
       ...shop.armor.map((a) => a.name),
+      ...shop.items.map((it) => it.name),
       ...shop.whiteMagic.map((m) => m.name),
       ...shop.blackMagic.map((m) => m.name),
     ];
+    const innLabel = shop.innCost !== null ? `Inn ${shop.innCost}G` : 'No Inn';
+    const sanctuaryLabel =
+      shop.sanctuaryCost !== null ? `Sanctuary ${shop.sanctuaryCost}G` : 'No Sanctuary';
     items.push({
       id: `search-shop-${shop.id}`,
       title: `${shop.town} Shops`,
-      subtitle: `Act ${shop.act} · ${shop.weapons.length} weapons · ${shop.armor.length} armor · ${shop.whiteMagic.length + shop.blackMagic.length} spells`,
+      subtitle: `Act ${shop.act} · ${innLabel} · ${sanctuaryLabel} · ${shop.items.length} items · ${shop.whiteMagic.length + shop.blackMagic.length} spells`,
       category: 'Magic',
       view: 'magic',
       targetId: shop.id,
-      keywords: `${shop.town} shop vendor merchant buy ${inventoryNames.join(' ')}`,
+      keywords: `${shop.town} shop vendor merchant buy inn sanctuary church ${shop.serviceNote ?? ''} ${inventoryNames.join(' ')}`,
     });
   }
 
@@ -183,11 +187,11 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
     items.push({
       id: `search-gear-${gear.id}`,
       title: `${gear.name} (casts ${gear.castsSpell})`,
-      subtitle: `${gear.kind} · ${gear.location}`,
+      subtitle: `${gear.kind} · ${gear.spellTarget} · ${gear.location}`,
       category: 'Chests & Gear',
       view: 'chests',
       targetId: gear.id,
-      keywords: `${gear.name} ${gear.kind} ${gear.castsSpell} ${gear.location} ${gear.tip} spell casting item free`,
+      keywords: `${gear.name} ${gear.kind} ${gear.castsSpell} ${gear.spellTarget} ${gear.spellEffect} ${gear.eligibleClasses} ${gear.location} ${gear.tip} spell casting item free`,
     });
   }
 
@@ -237,11 +241,11 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
     items.push({
       id: `search-job-${job.id}`,
       title: `${job.starterName} → ${job.promotedName}`,
-      subtitle: job.role,
+      subtitle: `${job.role} · HP ${job.initialStats.hp} / STR ${job.initialStats.str} / INT ${job.initialStats.int}`,
       category: 'Party & Jobs',
       view: 'party',
       targetId: job.id,
-      keywords: `${job.starterName} ${job.promotedName} ${job.role} ${job.strengths} ${job.weaknesses} ${job.magicAccess} ${job.endgameGear} class change promotion`,
+      keywords: `${job.starterName} ${job.promotedName} ${job.role} ${job.strengths} ${job.weaknesses} ${job.magicAccess} ${job.promotionChanges} ${job.spellAccessMatrix.summary} ${job.maxMpCharges.note} ${job.endgameGear} class change promotion unarmed stats mp matrix`,
     });
   }
 

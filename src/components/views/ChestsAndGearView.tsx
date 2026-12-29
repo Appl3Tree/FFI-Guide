@@ -178,7 +178,7 @@ export function ChestsAndGearView({
     for (const item of SPELL_CASTING_GEAR) {
       map.set(
         item.id,
-        `${item.name} ${item.castsSpell} ${item.location} ${item.kind} ${item.tip}`.toLowerCase(),
+        `${item.name} ${item.castsSpell} ${item.spellTarget} ${item.spellEffect} ${item.eligibleClasses} ${item.location} ${item.kind} ${item.tip}`.toLowerCase(),
       );
     }
     return map;
@@ -679,10 +679,17 @@ export function ChestsAndGearView({
               className="space-y-3 scroll-mt-24"
               aria-label="12 Spell-Casting Equipment Items"
             >
-              <div className="flex items-center justify-between">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-display text-lg font-bold text-ink">
                   Infinite Spell-Casting Equipment ({filteredGear.length} / {SPELL_CASTING_GEAR.length})
                 </h2>
+                <span className="font-mono text-xs text-ink-muted">
+                  0 MP via Battle &rarr; Item · scales with user INT
+                </span>
+              </div>
+
+              <div className="ff-panel-muted p-3 text-xs leading-relaxed text-ink-secondary">
+                <strong className="text-ink">Battle &rarr; Item Rule:</strong> Any party member can cast the spell from all 12 items directly out of inventory <strong className="text-ink">without equipping them</strong> (and item-cast damage/healing scales with the user&apos;s INT in PR). <strong className="text-ink">Equip Eligible</strong> below indicates who can wear the item for passive stats/resistances.
               </div>
 
               {filteredGear.length === 0 ? (
@@ -695,7 +702,7 @@ export function ChestsAndGearView({
                     <article
                       key={item.id}
                       id={item.id}
-                      className={`ff-window p-3.5 scroll-mt-24 ${
+                      className={`ff-window flex flex-col gap-2.5 p-3.5 scroll-mt-24 ${
                         focusedId === item.id ? 'ff-target-highlight' : ''
                       }`}
                     >
@@ -706,17 +713,38 @@ export function ChestsAndGearView({
                         label={item.name}
                         monoTag={`Casts ${item.castsSpell}`}
                         badge={
-                          <span className="ff-pill crystal-water">{item.kind}</span>
-                        }
-                        subtitle={
-                          <span className="space-y-1">
-                            <span className="block font-medium text-ink-secondary">
-                              Location: {item.location}
-                            </span>
-                            <span className="block">{item.tip}</span>
+                          <span className="inline-flex flex-wrap items-center gap-1.5">
+                            <span className="ff-pill crystal-water">{item.kind}</span>
+                            <span className="ff-pill recovery-prep">{item.spellTarget}</span>
                           </span>
                         }
                       />
+
+                      <dl className="ff-panel grid gap-2 p-2.5 text-xs sm:grid-cols-2">
+                        <div className="sm:col-span-2">
+                          <dt className="font-semibold uppercase tracking-wide text-ink-muted">
+                            Exact Spell Effect
+                          </dt>
+                          <dd className="mt-0.5 font-medium text-ink">
+                            <span className="font-mono font-bold text-gold">{item.castsSpell}</span>{' '}
+                            &mdash; {item.spellEffect}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="font-semibold uppercase tracking-wide text-ink-muted">
+                            Equip Eligible Classes
+                          </dt>
+                          <dd className="mt-0.5 text-ink-secondary">{item.eligibleClasses}</dd>
+                        </div>
+                        <div>
+                          <dt className="font-semibold uppercase tracking-wide text-ink-muted">
+                            Chest Location
+                          </dt>
+                          <dd className="mt-0.5 font-medium text-ink-secondary">{item.location}</dd>
+                        </div>
+                      </dl>
+
+                      <p className="px-1 text-xs leading-relaxed text-ink-secondary">{item.tip}</p>
                     </article>
                   ))}
                 </div>
