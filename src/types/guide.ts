@@ -1,0 +1,236 @@
+export type ActiveView =
+  | 'chronicle'
+  | 'walkthrough'
+  | 'chests'
+  | 'magic'
+  | 'party'
+  | 'bestiary'
+  | 'achievements';
+
+export type PlaystyleMode = 'story' | 'platinum' | '100%';
+export type GuideTheme = 'dark' | 'light';
+export type GuidePlatform = 'pixel-remaster' | 'gba-psp';
+
+export type RecoveryStatus =
+  | 'always-available'
+  | 'revisitable-dungeon'
+  | 'pre-finale-prep'
+  | 'gba-psp-bonus';
+
+export interface GuidePreferences {
+  theme: GuideTheme;
+  spoilerSafe: boolean;
+  platform: GuidePlatform;
+}
+
+export interface PersistedGuideState {
+  version: 2;
+  guideSlug: 'ff1';
+  checked: Record<string, boolean>;
+  preferences: GuidePreferences;
+  notes: string;
+  updatedAt: number;
+}
+
+export interface CompanionState {
+  playstyle: PlaystyleMode;
+  focusMode: boolean;
+  currentLabel: string;
+  nextCutoff: string;
+  updatedAt: number;
+}
+
+export type SyncStatus =
+  | 'local-only'
+  | 'signed-out'
+  | 'syncing'
+  | 'synced'
+  | 'conflict'
+  | 'error';
+
+export interface SyncConflict {
+  localState: PersistedGuideState;
+  cloudState: PersistedGuideState;
+  onlyLocalIds: string[];
+  onlyCloudIds: string[];
+}
+
+export interface BossQuickCard {
+  id: string;
+  bestiaryNo: string;
+  name: string;
+  spoilerName?: string;
+  hp: string;
+  weaknesses: string;
+  resistances: string;
+  keyPrep: string;
+  killMoveWarning: string;
+  tactics: string;
+  recovery: RecoveryStatus;
+}
+
+export interface InlineShopBuy {
+  name: string;
+  cost: string;
+  note: string;
+  priority: 'essential' | 'recommended' | 'optional';
+}
+
+export interface InlineShopStop {
+  town: string;
+  shopKinds: string;
+  recommendedBuys: readonly InlineShopBuy[];
+  tip?: string;
+}
+
+export interface RoutePickupCheck {
+  id: string;
+  label: string;
+  location: string;
+  category: 'chest-sweep' | 'key-item' | 'spell-gear' | 'rare-spawn' | 'minigame';
+  recovery: RecoveryStatus;
+  note?: string;
+}
+
+export interface PreCutoffGate {
+  id: string;
+  title: string;
+  warning: string;
+  recovery: RecoveryStatus;
+  requiredCheckIds: readonly string[];
+}
+
+export interface WalkthroughStep {
+  id: string;
+  order: number;
+  act: 1 | 2 | 3 | 4;
+  actTitle: string;
+  crystalTag: 'prelude' | 'earth' | 'fire' | 'water' | 'wind' | 'chaos';
+  title: string;
+  spoilerTitle?: string;
+  location: string;
+  recommendedLevel: string;
+  chestDelta: number;
+  cumulativeChests: number;
+  summary: string;
+  directions: readonly string[];
+  inlineShops?: readonly InlineShopStop[];
+  bossCards?: readonly BossQuickCard[];
+  linkedBestiaryNos?: readonly string[];
+  linkedSpellIds?: readonly string[];
+  linkedChestLocationIds?: readonly string[];
+  linkedAchievementIds?: readonly string[];
+  pickupChecks: readonly RoutePickupCheck[];
+  gate?: PreCutoffGate;
+  editionNote?: string;
+  checkId: string;
+}
+
+export interface BestiaryEntry {
+  no: string;
+  id: string;
+  name: string;
+  spoilerName?: string;
+  hp: string;
+  locations: string;
+  weaknesses: string;
+  resistances: string;
+  notes: string;
+  isBoss?: boolean;
+  isRare?: boolean;
+  rareRate?: string;
+  act: 1 | 2 | 3 | 4;
+}
+
+export interface MagicSpell {
+  id: string;
+  school: 'white' | 'black';
+  level: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
+  name: string;
+  town: string;
+  cost: number;
+  effect: string;
+  classes: string;
+  recommended: boolean;
+}
+
+export interface TownShopEntry {
+  id: string;
+  town: string;
+  act: 1 | 2 | 3 | 4;
+  weapons: readonly { name: string; cost: number; note?: string }[];
+  armor: readonly { name: string; cost: number; note?: string }[];
+  items: readonly { name: string; cost: number; note?: string }[];
+  whiteMagic: readonly { name: string; level: number; cost: number }[];
+  blackMagic: readonly { name: string; level: number; cost: number }[];
+}
+
+export interface ChestLocation {
+  id: string;
+  name: string;
+  act: 1 | 2 | 3 | 4;
+  chestCount: number;
+  mysticKeyCount: number;
+  notableLoot: readonly string[];
+  walkthroughStepId: string;
+  notes: string;
+  recovery: RecoveryStatus;
+}
+
+export interface SpellCastingGear {
+  id: string;
+  name: string;
+  kind: 'Weapon' | 'Armor' | 'Shield' | 'Helm' | 'Gauntlet';
+  castsSpell: string;
+  location: string;
+  tip: string;
+}
+
+export interface JobClassEntry {
+  id: string;
+  starterName: string;
+  promotedName: string;
+  role: string;
+  strengths: string;
+  weaknesses: string;
+  magicAccess: string;
+  endgameGear: string;
+}
+
+export interface PartyPreset {
+  id: string;
+  name: string;
+  tier: 'Beginner Friendly' | 'Balanced Veteran' | 'Speed / Physical' | 'Magic Powerhouse';
+  composition: readonly [string, string, string, string];
+  whyItWorks: string;
+  watchOutFor: string;
+}
+
+export interface AchievementEntry {
+  id: string;
+  name: string;
+  trophyGrade: 'Platinum' | 'Gold' | 'Silver' | 'Bronze';
+  condition: string;
+  category: 'story' | 'collectible' | 'bestiary' | 'mastery' | 'minigame';
+  xboxIncluded: boolean;
+  linkedStepId?: string;
+  tip: string;
+}
+
+export interface EditionDeltaEntry {
+  id: string;
+  title: string;
+  editions: string;
+  pixelRemasterStatus: string;
+  details: string;
+}
+
+export interface SearchResultItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  category: 'Walkthrough' | 'Bestiary' | 'Magic' | 'Chests & Gear' | 'Party & Jobs' | 'Achievements';
+  view: ActiveView;
+  targetId: string;
+  keywords: string;
+}
