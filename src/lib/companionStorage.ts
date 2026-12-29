@@ -122,16 +122,19 @@ function detachStorageListenerIfUnused(): void {
 }
 
 export function loadCompanionState(): CompanionState {
+  if (fallbackState !== null) {
+    return { ...fallbackState };
+  }
   const storage = getSafeStorage();
   if (!storage) {
-    return fallbackState ? { ...fallbackState } : { ...DEFAULT_COMPANION };
+    return { ...DEFAULT_COMPANION };
   }
 
   let raw: string | null;
   try {
     raw = storage.getItem(COMPANION_KEY);
   } catch {
-    return fallbackState ? { ...fallbackState } : { ...DEFAULT_COMPANION };
+    return { ...DEFAULT_COMPANION };
   }
 
   if (raw === null) {

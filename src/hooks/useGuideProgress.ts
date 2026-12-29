@@ -77,10 +77,6 @@ function toSafeTimestamp(value: unknown): number | null {
 }
 
 function extractUpdatedAt(raw: Record<string, unknown>): number {
-  const clientMs = toSafeTimestamp(raw.clientUpdatedAt);
-  if (clientMs !== null) {
-    return clientMs;
-  }
   const ts = raw.updatedAt;
   if (
     typeof ts === 'object' &&
@@ -93,7 +89,11 @@ function extractUpdatedAt(raw: Record<string, unknown>): number {
       return serverMs;
     }
   }
-  return toSafeTimestamp(ts) ?? 0;
+  const rawTs = toSafeTimestamp(ts);
+  if (rawTs !== null) {
+    return rawTs;
+  }
+  return toSafeTimestamp(raw.clientUpdatedAt) ?? 0;
 }
 
 function parseCloudDoc(data: DocumentData | undefined): PersistedGuideState {
@@ -759,6 +759,7 @@ export function useGuideProgress(): {
     commitLocalState({
       ...createDefaultState(),
       preferences: { ...prev.preferences },
+      notes: prev.notes,
       updatedAt: Date.now(),
     });
   }, [commitLocalState]);

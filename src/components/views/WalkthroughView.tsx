@@ -89,7 +89,10 @@ export function WalkthroughView({
 }: WalkthroughViewProps) {
   const [actFilter, setActFilter] = useState<'all' | 1 | 2 | 3 | 4>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'remaining' | 'done'>('all');
+  const [gateBlockMessage, setGateBlockMessage] = useState<string | null>(null);
   const jumpTimerRef = useRef<number | null>(null);
+  const focusModeRef = useRef(focusMode);
+  focusModeRef.current = focusMode;
 
   const orderedSteps = useMemo(
     () => [...WALKTHROUGH_STEPS].sort((a, b) => a.order - b.order),
@@ -118,7 +121,7 @@ export function WalkthroughView({
     const matched = orderedSteps.find((s) => s.id === highlightId || s.checkId === highlightId);
     if (!matched) return;
     onChangeFocusedStepId(matched.id);
-    if (!focusMode) {
+    if (!focusModeRef.current) {
       setActFilter('all');
       setStatusFilter('all');
     }
@@ -129,7 +132,11 @@ export function WalkthroughView({
       });
     }, 40);
     return () => window.clearTimeout(timerId);
-  }, [highlightId, highlightNonce, orderedSteps, focusMode, onChangeFocusedStepId]);
+  }, [highlightId, highlightNonce, orderedSteps, onChangeFocusedStepId]);
+
+  useEffect(() => {
+    setGateBlockMessage(null);
+  }, [effectiveFocusedStepId, playstyle, checked]);
 
   const focusedIndex = useMemo(() => {
     const idx = orderedSteps.findIndex((s) => s.id === effectiveFocusedStepId);
@@ -193,6 +200,20 @@ export function WalkthroughView({
   }
 
   function handleCompleteAndAdvance(step: WalkthroughStep) {
+    if (step.gate) {
+      const gateEval = evaluateGate(step.gate, playstyle, checked);
+      if (!gateEval.isSafe) {
+        setGateBlockMessage(
+          `Resolve ${gateEval.remainingIds.length} remaining gate item${gateEval.remainingIds.length === 1 ? '' : 's'} in "${step.gate.title}" before completing and advancing.`,
+        );
+        document.getElementById(`gate-${step.gate.id}`)?.scrollIntoView({
+          behavior: 'smooth',
+          block: 'center',
+        });
+        return;
+      }
+    }
+    setGateBlockMessage(null);
     if (!checked[step.checkId]) {
       onToggleChecked(step.checkId, true);
     }
@@ -364,6 +385,18 @@ export function WalkthroughView({
                 </button>
                 <button
                   type="button"
+                  disabled={focusedIndex >= orderedSteps.length - 1}
+                  onClick={() => {
+                    const next = orderedSteps[focusedIndex + 1];
+                    if (next) onChangeFocusedStepId(next.id);
+                  }}
+                  className="ff-btn px-3 py-2 text-xs"
+                >
+                  <span>Preview Next</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
                   onClick={() => handleCompleteAndAdvance(focusedStep)}
                   className="ff-btn ff-btn-emerald px-3.5 py-2 text-xs"
                 >
@@ -375,6 +408,14 @@ export function WalkthroughView({
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
+              {gateBlockMessage && (
+                <p
+                  role="alert"
+                  className="w-full rounded border border-amber-400/60 bg-amber-500/15 px-3 py-2 text-xs font-semibold text-amber-950 dark:text-amber-200"
+                >
+                  {gateBlockMessage}
+                </p>
+              )}
             </div>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2 border-t ff-divider pt-3">
@@ -530,12 +571,14 @@ export function WalkthroughView({
 
                   {/* Live Pre-Cutoff / Prep Gate */}
                   {step.gate && (
-                    <PreCutoffGateCard
-                      gate={step.gate}
-                      playstyle={playstyle}
-                      checked={checked}
-                      onToggleChecked={(id) => onToggleChecked(id)}
-                    />
+                    <div id={`gate-${step.gate.id}`} className="scroll-mt-24">
+                      <PreCutoffGateCard
+                        gate={step.gate}
+                        playstyle={playstyle}
+                        checked={checked}
+                        onToggleChecked={(id) => onToggleChecked(id)}
+                      />
+                    </div>
                   )}
 
                   {/* Step Pickups & Key Sweeps */}
