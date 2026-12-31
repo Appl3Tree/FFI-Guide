@@ -149,7 +149,7 @@ export function WorldRouteSchematic({
           VERIFIED FF I PROGRESSION SCHEMATIC
         </text>
         <text x="28" y="60" fontSize="11.5" className="svg-subtitle">
-          18 Chronological Stops · 249 Pixel Remaster Chests · Select any stop to jump straight to its walkthrough dossier
+          18 Chronological Stops · 249 Pixel Remaster Chests · Select any stop to jump straight to its walkthrough details
         </text>
         <text x="952" y="40" fontSize="11" textAnchor="end" className="svg-mono">
           SCHEMATIC ROUTE · NOT A GEOGRAPHIC MAP

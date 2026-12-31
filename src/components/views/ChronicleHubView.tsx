@@ -137,7 +137,7 @@ export function ChronicleHubView({
   return (
     <div className="space-y-6">
       {/* Hero Cornelian Command Window */}
-      <section className="ff-window overflow-hidden">
+      <section className="ff-window ff-window-hero overflow-hidden">
         <div className="ff-window-header px-5 py-5 sm:px-6">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3.5">
@@ -263,7 +263,7 @@ export function ChronicleHubView({
               Choose Your Completion Playstyle
             </h2>
             <p className="text-xs text-ink-muted">
-              Dynamically scales completion meters and Pre-Cutoff Gate requirements on this device without altering your saved checklist.
+              Adjusts completion goals and preparation gate checklists on this device without changing your saved progress.
             </p>
           </div>
         </div>

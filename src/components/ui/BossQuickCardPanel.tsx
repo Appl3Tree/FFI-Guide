@@ -15,8 +15,8 @@ export function BossQuickCardPanel({
   onJumpToBestiary,
 }: BossQuickCardPanelProps) {
   return (
-    <article className="ff-boss-card rounded-lg p-3.5 shadow-sm">
-      <div className="flex flex-wrap items-start justify-between gap-2 border-b border-red-600/25 pb-2.5 dark:border-red-300/25">
+    <article className="ff-boss-card rounded-lg p-3.5">
+      <div className="flex flex-wrap items-start justify-between gap-2 border-b ff-divider pb-2.5">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="inline-flex items-center gap-1 rounded bg-red-700 px-1.5 py-0.5 font-mono text-[11px] font-bold text-white dark:bg-red-500/30 dark:text-red-100">
@@ -52,8 +52,8 @@ export function BossQuickCardPanel({
         )}
       </div>
 
-      <dl className="mt-2.5 grid gap-2 text-xs sm:grid-cols-2">
-        <div className="ff-panel p-2">
+      <dl className="mt-2.5 grid gap-3 border-b ff-divider pb-2.5 text-xs sm:grid-cols-2">
+        <div>
           <dt className="flex items-center gap-1 font-semibold uppercase tracking-wide text-ink-muted">
             <Flame className="h-3.5 w-3.5 text-amber-600 dark:text-amber-300" aria-hidden="true" />
             <span>Weaknesses</span>
@@ -61,7 +61,7 @@ export function BossQuickCardPanel({
           <dd className="mt-0.5 font-medium text-ink">{boss.weaknesses}</dd>
         </div>
 
-        <div className="ff-panel p-2">
+        <div>
           <dt className="flex items-center gap-1 font-semibold uppercase tracking-wide text-ink-muted">
             <Shield className="h-3.5 w-3.5 text-sky-700 dark:text-sky-300" aria-hidden="true" />
             <span>Resistances</span>
@@ -71,8 +71,8 @@ export function BossQuickCardPanel({
       </dl>
 
       <div className="mt-2.5 space-y-2 text-xs">
-        <div className="rounded-md border border-red-700/40 bg-red-700/10 p-2 dark:border-red-400/40 dark:bg-red-500/20">
-          <p className="flex items-center gap-1.5 font-bold text-red-900 dark:text-red-100">
+        <div className="rounded-md border-l-2 border-red-700/70 bg-red-700/5 px-2.5 py-1.5 dark:border-red-400/70 dark:bg-red-500/10">
+          <p className="flex items-center gap-1.5 font-semibold text-red-900 dark:text-red-200">
             <Skull className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
             <span>Kill-Move Watch: {boss.killMoveWarning}</span>
           </p>
@@ -86,7 +86,7 @@ export function BossQuickCardPanel({
         </p>
 
         {boss.aiBreakdown && boss.aiBreakdown.length > 0 && (
-          <div className="ff-panel space-y-2 p-2.5">
+          <div className="space-y-2 border-t ff-divider pt-2.5">
             <p className="font-display text-xs font-bold text-ink">
               Pixel Remaster Random AI Roll Table
             </p>

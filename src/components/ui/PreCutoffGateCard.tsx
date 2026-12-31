@@ -32,12 +32,12 @@ export function PreCutoffGateCard({
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             {safeToAdvance ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-emerald-500 dark:text-slate-950">
+              <span className="ff-pill recovery-always">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Safe to Advance · 0 Remaining</span>
               </span>
             ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-700 px-2.5 py-0.5 text-xs font-bold text-white dark:bg-amber-400 dark:text-slate-950">
+              <span className="ff-pill recovery-prep">
                 <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>
                   Before You Leave · {remainingIds.length} Remaining

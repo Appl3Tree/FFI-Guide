@@ -507,14 +507,14 @@ export function WalkthroughView({
                 {/* Step Header */}
                 <div className="ff-window-header flex flex-wrap items-start justify-between gap-3 px-4 py-3.5 sm:px-5">
                   <div className="min-w-0 flex-1 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded bg-amber-300 px-2 py-0.5 font-mono text-xs font-bold text-slate-950">
+                    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                      <span className="font-mono text-xs font-bold tracking-wide text-amber-300">
                         STEP {String(step.order).padStart(2, '0')} / {orderedSteps.length}
                       </span>
                       <span className={`ff-pill ${crystal.className}`}>
                         {step.crystalTag === 'chaos' && spoilerSafe ? 'Final Chapter' : crystal.label}
                       </span>
-                      <span className="rounded bg-white/10 px-2 py-0.5 font-mono text-[11px] font-semibold text-blue-100">
+                      <span className="text-xs font-medium text-blue-100/85">
                         {step.actTitle}
                       </span>
                     </div>
@@ -636,7 +636,7 @@ export function WalkthroughView({
                     />
                   )}
 
-                  {/* Zero-Redirect Inline Collapsible Walkthrough Dossiers */}
+                  {/* Inline Collapsible Step Details */}
                   <div className="grid gap-2.5 md:grid-cols-2">
                     {linkedChestLocs.length > 0 && (
                       <details className="ff-details">
@@ -660,7 +660,7 @@ export function WalkthroughView({
                               checked={Boolean(checked[loc.id])}
                               onToggle={() => onToggleChecked(loc.id)}
                               compact
-                              monoTag={`${loc.chestCount} ch${loc.mysticKeyCount > 0 ? ` · ${loc.mysticKeyCount} Key` : ''}`}
+                              monoTag={`${loc.chestCount} ${loc.chestCount === 1 ? 'chest' : 'chests'}${loc.mysticKeyCount > 0 ? ` · ${loc.mysticKeyCount} Key` : ''}`}
                               label={resolveSpoilerText(loc.name, loc.spoilerName, spoilerSafe, false)}
                               badge={<RecoveryBadge status={loc.recovery} compact />}
                               subtitle={
@@ -753,7 +753,7 @@ export function WalkthroughView({
                                       m.drops.map((d) => (
                                         <span
                                           key={`${step.id}-${m.id}-drop-${d.item}`}
-                                          className="rounded border border-amber-700/40 bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-ink dark:border-amber-300/40 dark:bg-amber-400/15 dark:text-amber-100"
+                                          className="rounded border border-amber-700/25 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-ink dark:border-amber-300/25 dark:bg-amber-400/10 dark:text-amber-100"
                                         >
                                           {`${d.item} (${d.rate})`}
                                         </span>
@@ -854,7 +854,7 @@ export function WalkthroughView({
                     <div
                       className={`rounded-md border px-3 py-2 text-xs leading-relaxed ${
                         platform === 'gba-psp'
-                          ? 'recovery-bonus border-2'
+                          ? 'recovery-bonus'
                           : 'ff-panel-muted text-ink-secondary'
                       }`}
                     >
