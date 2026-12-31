@@ -237,8 +237,18 @@ Per `FACT_CHECK_PROTOCOL.md §1A`, every single one of the **18 chronological st
 
 ---
 
+## Video Frame Verification Log (2026-12-31)
+
+| Item | Verdict | On-Screen Observation | YouTube Source & Timestamp | Edition |
+| --- | --- | --- | --- | --- |
+| **Matoya’s Broom Secret World-Map Shortcut** | `FRAME_VERIFIED` | Early PC Pixel Remaster broom prints `"Eno Ldna Lecnac. Swish-swish-aroo!"` (`"Cancel and L One"` launch typo) + `"Front-words, back-wards, any way you see!"`; patched console/PC Pixel Remaster prints `"Owt Ldna Lecnac"` (`Cancel + L2/LT/ZL`), and mobile prints `"Pam Dloh Dna Sserp"` (`Press and Hold Map`). Actual controller input is **Cancel + L2 / LT / ZL** (Left Trigger, not L1/LB), revealing unvisited locations as unmarked dots on the full world map. | `https://www.youtube.com/watch?v=MsWR_UXrNbA&t=196s` (`3:16`) & `t=228s` (`3:48`); cross-checked against Steam/GameFAQs PS4 & Android Pixel Remaster player reports & FF Wiki (`wikiwiki.jp/ffdic`) | Pixel Remaster (PC / Console / Mobile) |
+| **#118 Warmech Bestiary & `Nuke` Attack** | `FRAME_VERIFIED` | Pixel Remaster Bestiary `#118 Warmech` displays `HP 2000`, `Attack 128`, `Defense 80`, `Accuracy 200`, `Agility 48`, `Intellect 50`, `Evasion 96`, `Magic Defense 200`, `Gil 32000`, `EXP 32000`, `Items: None`, `Type: Regenerative`, `Weakness: None`, and full resistance list; live battle cast banner reads **`Nuke`** (orange party-wide blast). | `https://www.youtube.com/watch?v=F68pudVeoPk&t=16s` (`0:16`), `t=26s` (`0:26`), `t=82s` (`1:22`) | Pixel Remaster (PS4/PS5) |
+
+---
+
 ## Unknown / Unverified Data
 
-Every verified stat, chest count, shop price, spell effect, drop rate, and boss AI roll in `src/data/*` is backed by ≥2 independent Pixel Remaster sources. The following minor items remain unresolved or platform-variant and are intentionally omitted or kept qualitative on screen:
+Every verified stat, chest count, shop price, spell effect, drop rate, and boss AI roll in `src/data/*` is backed by ≥2 independent Pixel Remaster sources (with Matoya’s Broom shortcut and `#118 Warmech` Bestiary/`Nuke` corroborated directly via Pixel Remaster gameplay video frames). Remaining scope boundaries:
 
-- **Matoya’s Broom World-Map Shortcut Input (Platform-Dependent):** The exact button combination varies by platform and controller layout in Pixel Remaster (e.g., Cancel + L-shoulder on standard controllers, keyboard/touch equivalents differ). Described as a platform-dependent shortcut in Step 3 (`src/data/walkthrough.ts`) rather than pinning a single hard-coded binding.
+- **GBA/PSP/iOS Legacy Bonus Dungeons (Intentionally Out of PR Walkthrough Scope):** Soul of Chaos (Earthgift Shrine, Hellfire Chasm, Lifespring Grotto, Whisperwind Cove) and PSP/iOS Labyrinth of Time (Chronodia) are absent from Pixel Remaster and are intentionally summarized in `EDITION_DELTAS` rather than routed in Steps 1–18.
+- **Keyboard-Only Custom Bindings for Matoya’s Secret Map:** Controller (`Cancel + L2/LT/ZL`) and mobile (`press and hold minimap`) inputs are verified; custom keyboard bindings follow whichever keys the player maps to Cancel + L2/Left Trigger.
