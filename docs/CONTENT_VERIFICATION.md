@@ -21,6 +21,7 @@
 | **Final Boss HP & Earthquake** | NES `2,000 HP` / PS1 `4,000 HP` vs `20,000 HP` | **20,000 HP** in Pixel Remaster (un-cycled flat AI rolls). `Earthquake` (2% chance) is an **Earth-element instant KO** that `Protect Ring` does **not** block—requires **Ribbon** (3 total in PR) or **`NulAll` / `NulDeath`** on the 4th hero. | FF Wiki `Chaos_(Final_Fantasy_boss)`, Vorxu Walkthrough, GCGX |
 | **Platform Achievements & Missables** | Platform count variance (24 vs 23 vs 0) | **PS4 / Steam / Android: 24** (1 Plat, 7 Gold, 6 Silver, 10 Bronze); **Xbox: 23 (1,000G)** omitting `Master of I`; **Switch: 0** system trophies. **0 permanent missables** across all chests, bestiary entries, locations, and trophies; PR 0x–4x Boosts and Encounter Toggle do **not** disable achievements. | PSNProfiles `21820`/`16574`, Steam App `1173770`, XboxAchievements, TrueAchievements, Exophase |
 | **15-Puzzle Minigame** | Timed Megalixir/Elixir rewards (GBA/PSP) vs 100 Gil (NES) | Pixel Remaster **removed the timer and item/Gil prizes**; launching aboard the Ship (hold Confirm + tap Cancel 55×) immediately unlocks **`Hidden Game`**. | FF Wiki `15_Puzzle`, TheGamer, PSNProfiles `16574` |
+| **Mt. Gulg B4 Room 2 Gil Chest** | Jinsoku lists `1,750 Gil`; GCGX’s B4 list omits the chest. | **`1,760 Gil`** in Pixel Remaster at the first intersection on B4. The separate B2 chest also holds `1,760 Gil`. | [FF1 Pixel Walkthrough, B4 checklist](https://ff1pixelwalkthrough.com/chests/mount-gulg/) · [SoloPlayGuide, chest C-099](https://www.soloplayguide.com/games/final-fantasy-pixel-remaster/guide/12-mount-gulg) |
 
 ---
 
@@ -232,7 +233,6 @@ Per `FACT_CHECK_PROTOCOL.md §1A`, every single one of the **18 chronological st
 ### 6.3 Remaining Evidence Gaps / Edition Boundaries Explicitly Logged
 
 - **GBA/PSP/iOS Exclusive Dungeons (Out of Scope for PR Walkthrough):** Soul of Chaos (Earthgift Shrine, Hellfire Chasm, Lifespring Grotto, Whisperwind Cove) and PSP/iOS Labyrinth of Time (Chronodia) are intentionally **not** routed in the Pixel Remaster walkthrough; they are fenced in Steps 17–18 `editionNote` and summarized in `src/data/achievementsAndEditions.ts` (`EDITION_DELTAS`). Parity is claimed for the **Pixel Remaster main walkthrough (Steps 01–18)** only, not for GBA/PSP/iOS bonus dungeons.
-- **Mount Gulg B4 Room 2 Minor Gil Variance:** Mullinsc6197, PSNProfiles (`16575`), and sephirosuy record `1,760 Gil`, whereas Vorxu’s caption records `1,750 Gil` (GCGX omits the unguarded Room 2 chest from its guarded table). Left qualitative ("single Gil chest") in Step 10 rather than asserting an unresolved 10-Gil delta.
 - **Browser Spot-Check Pending Parent Verification:** Per Phase 3 Batch 1 parallel rules, full build/typecheck/lint/test/audit runs and browser spot-check evidence for changed walkthrough steps are executed by the parent integration owner after slice completion.
 
 ---
@@ -241,5 +241,4 @@ Per `FACT_CHECK_PROTOCOL.md §1A`, every single one of the **18 chronological st
 
 Every verified stat, chest count, shop price, spell effect, drop rate, and boss AI roll in `src/data/*` is backed by ≥2 independent Pixel Remaster sources. The following minor items remain unresolved or platform-variant and are intentionally omitted or kept qualitative on screen:
 
-- **Mount Gulg B4 Room 2 Single Gil Chest (`1,760 Gil` vs. `1,750 Gil`):** Mullinsc6197, PSNProfiles (`16575`), and sephirosuy list `1,760 Gil`, whereas Vorxu’s walkthrough caption lists `1,750 Gil`, and GCGX’s guarded-chest table omits unguarded chests. Kept qualitative ("single Gil chest") in Step 10 (`src/data/walkthrough.ts`) rather than asserting an unconfirmed 10-Gil difference.
 - **Matoya’s Broom World-Map Shortcut Input (Platform-Dependent):** The exact button combination varies by platform and controller layout in Pixel Remaster (e.g., Cancel + L-shoulder on standard controllers, keyboard/touch equivalents differ). Described as a platform-dependent shortcut in Step 3 (`src/data/walkthrough.ts`) rather than pinning a single hard-coded binding.
