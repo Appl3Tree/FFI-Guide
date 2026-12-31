@@ -14,12 +14,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 0,
     summary: 'Outfit your four Warriors of Light with Lv.1 spells and starter gear, take audience with the King, and train outside town before challenging Garland.',
     directions: [
-      'Place your sturdiest frontliner (Warrior) in Slot 1 (~50% of enemy melee targets Slot 1) and mages in Slots 3–4.',
-      'Buy Lv.1 magic in Cornelia: Cure, Dia, Protect (White) and Fire, Sleep, Thunder (Black) — 50 Gil each in Pixel Remaster.',
-      'Equip Rapier + Chain Mail on Warrior/Red Mage; buy Nunchaku (8 Gil) for a Monk (bare hands overtake weapons around Lv.11).',
-      'Walk north into Cornelia Castle, speak to the guard to meet the King, and accept the rescue of Princess Sarah.',
-      'Note the 6 locked treasury chests on Castle 1F — you will unlock all 6 during the Mystic Key sweep in Step 7.',
-      'Fight outside Cornelia until Lv.2–4 to register Goblin (#001), Goblin Guard (#002), Wolf (#003), and Crazy Horse (#004).',
+      'Order your party with your tankiest frontliner (Warrior) in Slot 1 (50% of enemy strikes hit Slot 1, 25% Slot 2, 12.5% each Slots 3–4) and mages in Slots 3–4.',
+      'Cornelia town route: Inn (30 Gil) is immediately west/left of the entrance; Armor and Weapon Shops sit directly north of the Inn; Lv.1 White and Black Magic Shops sit north of those; Item Shop and Sanctuary (40 Gil) line the east side.',
+      'Spend your starting 500 Gil on Lv.1 spells (Cure, Dia, Protect for White; Fire, Sleep, Thunder for Black — 50 Gil each, max 3 of 4 per tier) plus Rapier (8 Gil) + Chain Mail (65 Gil) on Warrior/Red Mage and Nunchaku (8 Gil) on a Monk (unequip around Lv.10–11 once bare hands scale past it).',
+      'Speak to the guard at the north end of Cornelia (or walk straight north into Castle Cornelia) to be escorted to the King’s throne room and accept the rescue of Princess Sarah (remember to speak with Sarah here again AFTER Garland for the Lute).',
+      'Leave the 6 locked treasury chests behind the castle’s eastern walkway for Step 7’s Mystic Key sweep.',
+      'Train just outside Cornelia to Lv.3–4 (resting at the 30 Gil Inn as needed) to log Goblin (#001), Goblin Guard (#002), Wolf (#003), and Crazy Horse (#004, slightly north toward Chaos Shrine), then stock Potions and a Sleeping Bag.',
     ],
     inlineShops: [
       {
@@ -33,7 +33,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
           { name: 'Nunchaku', cost: '8 Gil', note: 'Use on Monk until ~Lv.11, then unequip for unarmed scaling', priority: 'recommended' },
           { name: 'Potions & Sleeping Bag', cost: '40 / 50 Gil', note: 'Cheap insurance before Chaos Shrine', priority: 'recommended' },
         ],
-        tip: 'Pixel Remaster uses lowered 50 Gil Lv.1 magic pricing (classic NES charged 100 Gil).',
+        tip: 'Pixel Remaster uses lowered 50 Gil Lv.1 magic pricing (classic NES charged 100 Gil) and stocks a universal 12-item shop from Cornelia onward.',
       },
     ],
     linkedBestiaryNos: ['001', '002', '003', '004'],
@@ -71,10 +71,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 3,
     summary: 'Clear the three unlocked western treasure rooms, defeat Garland to rescue Princess Sarah, and receive the Lute for the endgame.',
     directions: [
-      'Head northwest from Cornelia Castle into the ruined Chaos Shrine.',
-      'Loot the 3 unlocked western chests (Leather Cap, Potion, Tent). Leave the 3 locked NE/SE doors for Step 7’s Mystic Key sweep.',
-      'Enter the central hall and defeat Garland (212 HP). Princess Sarah automatically warps the party back to Castle Cornelia.',
-      'Receive the Lute from Princess Sarah (keep it for the finale) and cross the rebuilt northern bridge to unlock A Hero’s Journey.',
+      'Walk northwest from Castle Cornelia through forest, across a strip of marsh, and through a second forest into the ruined Chaos Shrine.',
+      'Western chest route (3 unlocked): from the entrance walk west (left), then south into the southwest room for Leather Cap (equip on a mage immediately); exit and head straight north into the northwest room for Potion and Tent (3/249 chests). Leave the locked northeast and southeast rooms for Step 7’s Mystic Key sweep.',
+      'Optional recovery: step outside to use a Sleeping Bag or Tent if MP is low, then enter the central hall directly north of the shrine entrance and speak to Garland (212 HP) to begin the fight.',
+      'After defeating Garland, speak to Princess Sarah to warp back to Castle Cornelia. Listen to the King order the northern bridge rebuilt, then talk to Princess Sarah again to receive the Lute (mandatory endgame Key Item).',
+      'Rest and restock in Cornelia, then walk north across the rebuilt bridge for the opening prologue scene and A Hero’s Journey.',
     ],
     bossCards: [
       {
@@ -125,11 +126,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 6,
     summary: 'Grab three quick chests from Matoya’s Cave, defeat Captain Bikke’s nine pirates in Pravoka to claim the Ship, and launch the hidden 15-Puzzle.',
     directions: [
-      'Cross Cornelia Bridge and detour northwest into Matoya’s Cave. Loot all 3 unlocked chests (Potion ×2, Antidote) and hear her request for her stolen Crystal Eye.',
-      'Continue east along the coast into Pravoka. Upgrade weapons and learn Lv.2 spells (especially Temper, Blizzard, Silence, NulShock, Invis).',
-      'Confront Captain Bikke in the northwest corner of Pravoka and defeat his 9 Pirates to claim the Ship.',
-      'Stock Antidotes (50 Gil) for upcoming poison enemies, sail out, and trigger the 15-Puzzle aboard the Ship for Hidden Game.',
-      'Fight a few sea battles while crossing south to register Sahagin (#018), Sahagin Chief (#019), Buccaneer (#020), Shark (#021), and Bigeyes (#022).',
+      'Route to Matoya’s Cave: after crossing Cornelia Bridge, walk north along the western coast, curve west and north around the water/river bend, then follow the rocky peninsula northeast into Matoya’s Cave.',
+      'Inside Matoya’s Cave: speak to Matoya to hear about her stolen Crystal Eye and open all 3 unlocked chests lining the left wall (Potion ×2, Antidote; 6/249 chests). Optional UI secret: talk to her sweeping Brooms for their reversed map-shortcut clue (platform-dependent in PR, e.g. Cancel + L-shoulder; holding it on the world map opens a full map showing unvisited locations as gray dots).',
+      'Route to Pravoka: exit south back around the river to the mountain line, turn east through forest → desert → forest until you spot the eastern sea, then follow the coast south into Pravoka.',
+      'Pravoka town prep: the Inn (50 Gil) sits at the north end; upgrade weapons/armor (Battle Axe or Broadsword 450 Gil; Leather Shield/Gloves) and buy Lv.2 spells (Temper, Blizzard, Slow; Silence, NulShock, Invis — 250 Gil each).',
+      'Walk to the northwest corner of Pravoka past the park, heal up, and speak to Captain Bikke to fight his 9 Pirates (Sleep pacifies the pack) and claim the Ship.',
+      'Stock 10+ Antidotes (50 Gil) for upcoming poison dungeons, board the Ship, and launch the hidden 15-Puzzle for Hidden Game (hold Confirm + tap Cancel 55× on controller/keyboard, or hold one finger on the Ship and tap 55× on touch devices).',
+      'Register all 5 sea monsters while sailing south: Sahagin (#018), Sahagin Chief (#019), Buccaneer (#020), Shark (#021), and Bigeyes (#022 — paralyzes, target it first and avoid blind Auto-Battle at sea).',
     ],
     inlineShops: [
       {
@@ -142,7 +145,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
           { name: 'Battle Axe or Broadsword', cost: '450 Gil', note: 'Big melee upgrade for Warrior/Red Mage', priority: 'recommended' },
           { name: 'Antidotes & Eye Drops', cost: '50 Gil ea', note: 'Pack 8–10 Antidotes before Marsh Cave', priority: 'essential' },
         ],
-        tip: 'Note: The classic NES Peninsula of Power grinding tile northeast of Pravoka was removed in Pixel Remaster.',
+        tip: 'Edition check: The classic Peninsula of Power (northeast peninsula beyond Pravoka in NES/PS1/GBA/PSP) was removed in Pixel Remaster—do not detour north of Pravoka to grind.',
       },
     ],
     bossCards: [
@@ -194,7 +197,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         note: 'Simply starting the puzzle pops Hidden Game; Pixel Remaster removed timed prizes.',
       },
     ],
-    editionNote: 'Legacy GBA/PSP timed tiers (NOT in PR): ≤0:30 = Megalixir; 0:30–1:00 = Elixir/Remedy/Hermes’ Shoes/Emergency Exit/Turbo Ether; 1:00–2:00 = Spider’s Silk/Fangs/Curtains/Cockatrice Claw (+ random completion prize; NES paid 100 Gil). Pixel Remaster removed the timer and all prizes—launching unlocks Hidden Game.',
+    editionNote: 'Peninsula of Power (northeast peninsula past Pravoka in NES/PS1/GBA/PSP) was removed in Pixel Remaster. 15-Puzzle legacy timed prizes (absent in PR): GBA/PSP ≤0:30 = Megalixir, 0:30–1:00 = Elixir/Remedy/Hermes’ Shoes/Emergency Exit/Turbo Ether, 1:00–2:00 = Spider’s Silk/Fangs/Curtains/Cockatrice Claw (+ random completion prize); NES = 100 Gil. PR removed the timer and prizes—launching unlocks Hidden Game (Confirm + Cancel 55× on controller/keyboard, or hold Ship + 55 taps on touch).',
     checkId: 'check-step-03',
   },
   {
@@ -210,11 +213,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 6,
     summary: 'Sail south to Elfheim for critical Lv.3–4 magic (including Haste, Fira, Thundara, and Cura), then accept the Crown quest at Western Keep.',
     directions: [
-      'Sail directly south across the Alden Sea from Pravoka and dock at the southern port of Elfheim.',
-      'Visit Elven Castle just north of town to inspect the sleeping Elf Prince (the 4 NE treasury chests need the Mystic Key).',
-      'Shop Elfheim for game-defining Lv.3 & Lv.4 spells: Cura, Diara, NulBlaze, Poisona, NulFrost (White) and Fira, Thundara, Haste, Blizzara (Black).',
-      'Walk northwest across the continent to Western Keep and speak to the king in the throne room—he asks you to retrieve the Crown from Marsh Cave.',
-      'Note the 3 SW locked chests in Western Keep; you will return with the Mystic Key in Step 7.',
+      'Sail west out of Pravoka’s harbor, then straight south across the Alden Sea to the southern port; dock and walk south to Elven Castle and Elfheim.',
+      'Elven Castle route: enter the castle just north of town, walk straight north, then turn west (left) and enter the northern door into the Prince’s chamber; speak to the Healer about his five-year sleeping curse (leave the 4 locked NE treasury chests for Step 7).',
+      'Elfheim shopping: Lv.3 magic shops sit in central town (1,000 Gil each) and Lv.4 shops sit on the east side (2,500 Gil each). Prioritize Fira, Thundara, Cura, Diara, NulBlaze, Haste, Blizzara, Poisona, and NulFrost (skip Fear—zero effect in PR). Optional Easter egg: cross the bridge beside the Inn to read the left gravestone.',
+      'Overworld route to Western Keep: leave Elfheim and walk due west through the mountain pass, hug the western mountain wall around the rounded basin/lake, exit through the northwest valley opening, and follow the coast north into ruined Western Keep.',
+      'Inside Western Keep: walk north into the hall, turn west (left) and go north through the throne-room door; speak to the King to accept the Crown quest from Marsh Cave (leave the 3 locked SW vault chests for Step 7).',
     ],
     inlineShops: [
       {
@@ -268,12 +271,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 21,
     summary: 'Delve into the first true endurance dungeon, sweep all 15 unlocked chests across B2 and B3, and defeat four Piscodemons to claim the Crown.',
     directions: [
-      'Pack 10+ Antidotes, Potions/Hi-Potions, 2–3 Phoenix Downs, and a Tent/Cottage before walking southwest from Elfheim to Marsh Cave.',
-      'B1 splits north (dead-end loop to B2 North) and south (main descent). Take the north stairs first to clear B2 North’s 4 chests (incl. Dagger, Broadsword).',
-      'Return to B1 and head south to B2 South (3 chests), then descend to B3’s 4×4 grid of 16 rooms.',
-      'Sweep the 7 unlocked chests across Rows 1–2 and Rooms 11–12 first (incl. Copper Armlet, Phoenix Down, Cottage). Leave Row 4’s 3 locked Mystic Key doors for Step 7.',
-      'Heal to full before entering Room 10 (surrounded by rocks): defeat the guaranteed 4× Piscodemon ambush and open the chest for the Crown (15th chest here, 21/249 total).',
-      'Watch out for Crawlers (#028, paralyze) and DEF 255 Green Slimes (#027 — kill with Fire/Fira!).',
+      'Prep & approach: pack 10+ Antidotes, Potions/Hi-Potions, 2–3 Phoenix Downs, and a Tent/Cottage (restock in Elfheim if needed), then walk straight south from Western Keep along the western coast into the marsh pit.',
+      'B1 North → B2 North (4 chests): from the entrance follow the north corridor down to B2 North. Walk north and east (right) into the first room for Dagger, head west to the next room for 1,180 Gil, then go south into the lower room for Potion and 1,120 Gil. Return upstairs to B1.',
+      'B1 South → B2 South (3 chests): head south from the entrance and keep south at the fork to the ladder down to B2 South. Go west then south for Potion, one room east for Broadsword, one room east for Potion, then enter the far-east room, exit through its opposite door, and follow south to the B3 stairs.',
+      'B3 4×4 Room Grid (7 free chests before Crown): Row 1 — NW corner Room 1 (by stairs) holds Phoenix Down, skip empty Rooms 2–3, far-NE Room 4 holds 1,045 Gil. Row 2 — drop south, skip empty east rooms, Room 6 (2nd from left) holds Cottage + Potion, far-west Room 5 holds Copper Armlet. Row 3 — drop south, sweep east side first: far-east Room 12 holds Potion and adjacent Room 11 holds 1,135 Gil (far-west Room 9 is empty).',
+      'Pre-boss warning (Row 3, Col 2 — Room 10): heal to full HP and ready Thundara BEFORE opening the rock-ringed chest—it triggers a guaranteed 4× Piscodemon ambush for the Crown (15th free chest; 21/249 total).',
+      'Leave Row 4’s four bottom locked doors for Step 7’s Mystic Key sweep, and watch for paralyzing Crawlers (#028) plus DEF 255 Green Slimes (#027 — burn them with Fire/Fira!). Exit back to the surface.',
     ],
     bossCards: [
       {
@@ -330,10 +333,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 21,
     summary: 'Unmask and defeat Astos to reclaim Matoya’s Crystal Eye, brew the Jolt Tonic, and wake the Elf Prince to earn the Mystic Key.',
     directions: [
-      'Rest at Elfheim Inn and buy 3–4 Phoenix Downs before marching back to Western Keep.',
-      'Present the Crown to the king to expose the Dark Elf Astos (420 HP). Defeat him to claim the Crystal Eye.',
-      'Sail north back to Cornelia’s shore and deliver the Crystal Eye to Matoya in Matoya’s Cave; she rewards you with the Jolt Tonic.',
-      'Return to Elven Castle and use the Jolt Tonic on the sleeping Elf Prince—he wakes and hands over the Mystic Key!',
+      'Rest at Elfheim Inn, buy 3–4 Phoenix Downs, and march west through the mountain pass and north back to Western Keep’s throne room (walk north, then west and through the north door).',
+      'Pre-boss warning: heal and Quick Save before talking to the king—presenting the Crown unmasks the Dark Elf Astos (420 HP, 1-in-9 Death cast, 170 M.Def/Eva). Defeat him to claim the Crystal Eye.',
+      'Sea return to Matoya’s Cave: return to Elfheim’s ship, sail north to Cornelia’s bridge, pass straight under the rebuilt bridge into the northern lake, dock at the lake’s north end, and walk northeast up the rocky peninsula into Matoya’s Cave.',
+      'Speak to Matoya to trade the Crystal Eye for the Jolt Tonic.',
+      'Sail back south under Cornelia Bridge to Elfheim, enter Elven Castle, walk straight north then west (left) through the north door into the Prince’s chamber, and speak to the Healer—the Elf Prince awakens and rewards you with the Mystic Key!',
     ],
     bossCards: [
       {
@@ -389,13 +393,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 50,
     summary: 'Unlock all 27 Mystic Key chests across the Alden Sea, recover the Nitro Powder in Cornelia Castle, and blast open the western canal at Mount Duergar.',
     directions: [
-      'Elven Castle (4 chests): Open the NE treasury right away for Mythril Hammer, Bronze Gloves, 700 Gil, and 800 Gil.',
-      'Marsh Cave B3 (3 chests): Return to B3 Row 4 for Silver Armlet, Antidote, and 1,020 Gil (watch the guarded rooms).',
-      'Western Keep (3 chests): Open the SW vault for Falchion, Power Staff, and Steel Gloves—guaranteed Mummy (#034) and Wraith (#035) Bestiary entries!',
-      'Cornelia Castle (6 chests): Unlock the 1F treasury for Nitro Powder (Key Item!), Saber, Mythril Knife, Iron Armor, Tent, and Cottage.',
-      'Chaos Shrine Present (3 chests): Unlock the NE and SE vaults (guarded by Gargoyles) for Rune Blade, Werebuster, and Gold Needle.',
-      'Sail west-northwest of Cornelia to Mount Duergar (Dwarf Cave): loot 2 free chests + 8 locked chests (10 total: Wyrmkiller, Mythril Mail, Great Helm, Ether, Cottage).',
-      'Hand the Nitro Powder to Nerrick in the south tunnel to blast open the canal to the outer ocean (50/249 chests total!).',
+      'Elven Castle (4 locked chests): walk back to the castle entrance, turn east (right) outside the wall, and hug the eastern border north (avoid stepping off the exit tiles) to the NE vault for Mythril Hammer, 800 Gil, 700 Gil, and Bronze Gloves.',
+      'Western Keep (3 locked chests): walk northwest back to Western Keep, go past the throne-room pillars, wrap around the throne room and south into the SW vault. Ambush warning: chests trigger guaranteed Mummy (#034) and Wraith (#035) fights (nuke with Fira/Diara) for Falchion, Power Staff, and Steel Gloves.',
+      'Marsh Cave B3 (3 locked chests): walk south to Marsh Cave B3’s bottom row (Row 4) and unlock left-to-right—SW Room 13 holds Silver Armlet (Anaconda #036 guard), Room 14 holds Antidote (4× Piscodemon guard), skip empty Room 15, and SE Room 16 holds 1,020 Gil (4× Piscodemon guard).',
+      'Cornelia Castle (6 locked chests): sail north to Cornelia; inside Castle 1F turn right immediately along the outer gray walkway, follow north around the rear wall, turn west to the blue inner passage, then south/east into the paired vaults: left vault = Iron Armor, Tent, Nitro Powder (Key Item!); right vault = Cottage, Saber, Mythril Knife.',
+      'Chaos Shrine (3 locked chests): walk northwest to Chaos Shrine; unlock the SE vault for Rune Blade and the NE vault for Werebuster and Gold Needle (watch for Gargoyle #030 guards).',
+      'Mount Duergar (2 free + 8 locked = 10 chests): sail west-northwest from Cornelia along the coast to the northern dock, then walk south/west through the mountain ring into Mount Duergar. Open the northern room straight ahead first for 2 free chests (450 Gil, 575 Gil; note Smyth’s smithy room just left of it for Step 17), then take the far-west corridor south to the large locked vault for 8 chests (Tent, Great Helm, Wyrmkiller, Ether, Potion, Mythril Mail, 575 Gil, Cottage).',
+      'Step outside the southern vault, turn east (right) down the south tunnel, and hand the Nitro Powder to green-capped Nerrick to blast open the canal to the outer ocean (50/249 chests total!). Restock Gold Needles before sailing west.',
     ],
     linkedBestiaryNos: ['030', '034', '035'],
     linkedChestLocationIds: [
@@ -480,11 +484,14 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 66,
     summary: 'Cross the canal to Melmond for Lv.5 magic, delve into Cavern of Earth B1–B3 for 16 chests, and defeat the Vampire to seize the Star Ruby.',
     directions: [
-      'Sail west through the newly blasted canal and dock at the southern coast of the western continent; walk north into Melmond.',
-      'Warning: Melmond has NO Item Shop and NO Chapel! Restock Potions, Gold Needles (for Cockatrices), and Phoenix Downs before leaving the eastern towns, and buy Life (4,000 Gil) right away.',
-      'Learn Lv.5 magic: Curaga, Life, Healara (White) and Firaga, Scourge, Teleport (Black). Skip overpriced Knight’s Armor (36,000 Gil).',
-      'Walk southwest around the mountains into Cavern of Earth. Clear B1 (5 chests; optional Hall of Giants on the west path for fast EXP/Gil), B2 (6 chests, incl. Coral Sword & 5,000 Gil), and B3 (5 chests).',
-      'Many chests are guarded by Earth Elementals (#041, weak to Fire). Defeat the Vampire (#046) in B3’s center chamber and open the chest behind him for the Star Ruby (66/249 chests).',
+      'Sea & town route: sail west through the blasted canal, pass the mid-sea island, dock at the western continent’s port, and walk north into Melmond.',
+      'Critical service warning: Melmond has NO Item Shop and NO Sanctuary (Chapel)! Stock Gold Needles (for petrifying Cockatrices #045), Antidotes, Potions, and Phoenix Downs at eastern towns first, and buy Life (4,000 Gil) immediately.',
+      'Learn Lv.5 magic: Curaga, Life, Healara (White) and Firaga, Scourge (Black — Teleport requires a promoted Black/Red Wizard, so buy it after Step 12). Skip overpriced Knight’s Armor (36,000 Gil).',
+      'Overworld approach: walk west from Melmond, head south across the narrow mountain isthmus onto the Devil’s Tail peninsula, and curve east around the mountain base into Cavern of Earth.',
+      'B1 (5 chests + Hall of Giants): ignore the western Hall of Giants unless testing its PR roving monsters (see Edition Note). Take the north path to a room with 1,975 Gil (Earth Elemental guard). Return to the entrance, take the south-center path to the fork—go east then south for Antidote and 795 Gil (both Earth Elemental guarded), then return to the fork and go west then south for 880 Gil (free) and Potion (Earth Elemental guard). Return to the entrance and head east to the B2 stairs.',
+      'B2 (6 chests): wind south, east, north, east, south, east into the northeast vault for Coral Sword, Tent, and 330 Gil. Exit west and take the south path down to the mid-south/SW vault (Earth Elemental guard) for 5,000 Gil, Leather Shield, and 575 Gil. Backtrack north to the fork just west of the NE vault, then follow the winding southeast/east passage to the B3 stairs.',
+      'B3 (5 chests incl. Star Ruby): follow east into the first small room for Sleeping Bag. Continue north, take the first south/right branch for a guarded Gold Needle, return north and turn west into the next room for 3,400 Gil. Continue west past an empty room (skip it), head south, and enter the east alcove for a guarded 1,020 Gil.',
+      'Pre-boss warning: continue south and east, heal to full, and ready Fira/Firaga + Diara before speaking to the bat—defeat Vampire (#046, 280 HP) and loot the Star Ruby from the chest behind him (66/249 chests). Note the sealed east door for Step 9, then backtrack out to Melmond.',
     ],
     inlineShops: [
       {
@@ -493,7 +500,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         shopKinds: 'Weapons · Armor · Lv.5 White & Black Magic (NO Item Shop / NO Chapel!)',
         recommendedBuys: [
           { name: 'Curaga / Life / Healara', cost: '4,000 Gil ea', note: 'Life is critical since Melmond has no Chapel', priority: 'essential' },
-          { name: 'Firaga / Scourge / Teleport', cost: '4,000 Gil ea', note: 'Firaga torches Undead, Earth Elementals & Lich', priority: 'essential' },
+          { name: 'Firaga / Scourge / Teleport*', cost: '4,000 Gil ea', note: 'Firaga torches Undead, Earth Elementals & Lich (*Teleport requires Black/Red Wizard after Step 12)', priority: 'essential' },
           { name: 'Longsword', cost: '1,200 Gil', note: 'Solid melee bridge until Mythril gear', priority: 'recommended' },
           { name: 'Silver Armlet', cost: '4,000 Gil', note: 'Great defense upgrade for Mages (1 free in Marsh Cave)', priority: 'optional' },
         ],
@@ -540,6 +547,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable-dungeon',
       },
     ],
+    editionNote: 'Hall of Giants (B1 west branch): In NES, GBA, and PSP releases, every single tile step in the western Hall of Giants forced a Hill Gigas (+ Lizards) encounter—dangerous without a healing/exit plan but a famous EXP/Gil grind. Pixel Remaster removed invisible every-step spiked tiles and replaced them with visible roving enemy figures that only respawn when re-entering the floor.',
     checkId: 'check-step-08',
   },
   {
@@ -555,12 +563,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 78,
     summary: 'Feed the Star Ruby to the Giant for four chests and Sage Sadda’s Earth Rod, then unseal Cavern of Earth B4–B5 and restore the Earth Crystal.',
     directions: [
-      'Exit Cavern of Earth and walk west/northwest into Giant’s Cave. Hand the Star Ruby to the Giant blocking the path.',
-      'Loot all 4 chests inside Giant’s Cave (Mythril Helm, Great Axe, 450 & 620 Gil) and exit out the south tunnel.',
-      'Walk south into Sage’s Cave and speak to Sage Sadda to receive the Earth Rod.',
-      'Rest in Melmond, then return to Cavern of Earth B3 and use the Earth Rod on the stone plate behind the Vampire’s room to open B4.',
-      'Sweep all 8 chests on B4 (incl. Mythril Shield; guarded by Sphinx #048 & Ogre Mage #047) and make sure you register dungeon-exclusive Ochre Jelly (#044) on B3–B5.',
-      'Descend to B5 (0 chests), heal up, and defeat Lich (1,200 HP) to restore the Earth Crystal (Earth’s Blessing; 78/249 chests).',
+      'Overworld route to Giant’s Cave: exit Cavern of Earth, cross north back over the isthmus, and walk due west between the mountains into Giant’s Cave.',
+      'Giant’s Cave (4 chests): talk to the Giant blocking the passage to hand over the Star Ruby. Once he clears the way, head south into the vault for Mythril Helm, 450 Gil, 620 Gil, and Great Axe (70/249 chests), then walk north and climb the northwest stairs back outside.',
+      'Sage’s Cave: follow the isolated western valley south to Sage’s Cave; pass the first room into the second (west) chamber and speak to Sage Sadda for the Earth Rod.',
+      'Rest at Melmond Inn, return to Cavern of Earth B3, walk into the Vampire’s chamber, pass through the east (right) door to the stone tablet at the back, and inspect it with the Earth Rod to open the stairs to B4.',
+      'B4 (8 chests — 7 guarded on opening in PR!): from the stairs walk north and take the upper-north branch into the northern vault for 5,450 Gil (Sphinx ×2), 1,520 Gil (unguarded), 1,455 Gil (Sphinx ×2), Staff, and 3,400 Gil (Ogre Mage/Ogre Chief/Hyenadon). Return to the chamber just above the entry stairs, go west through the doorway, and wind south-west into the southwest vault for Tent, 1,250 Gil, and Mythril Shield (all 3 Ogre Mage guarded).',
+      'Exit the SW vault and follow the leftmost/north path all the way to the northwest stairs down to B5. Confirm dungeon-exclusive Ochre Jelly (#044 — 15% B3–B4, 8% B5) is logged before leaving.',
+      'B5 (0 chests — Lich): loop south/east then straight north to the top wall, turn west, and follow the corridor south to the crystal chamber. Heal to full, ready NulFrost + Haste/Temper + Firaga/Diara, and defeat Lich (1,200 HP) for Earth’s Blessing (78/249 chests). Step into the warp tile behind the crystal to exit straight to the world map.',
     ],
     bossCards: [
       {
@@ -621,6 +630,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'pickup-rare-ochre-jelly',
       ],
     },
+    editionNote: 'B4 Chest Ambush Layout (NES vs. PR): On NES, fixed chest traps sat on invisible front floor tiles so players could avoid several B4 ambushes by approaching chests from the side. Pixel Remaster attaches fixed encounters directly to opening the chest itself (7 of 8 on B4), so side-approaching does not bypass guards in PR.',
     checkId: 'check-step-09',
   },
   {
@@ -636,12 +646,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 115,
     summary: 'Acquire the Canoe and Lv.6 defensive staples in Crescent Lake, then conquer Mount Gulg’s 37-chest volcanic maze and defeat Marilith.',
     directions: [
-      'Sail southeast to the eastern port of the southern continent and walk south into Crescent Lake.',
-      'Speak to the Circle of Sages in the northeast grove to receive the Canoe (must have restored the Earth Crystal first).',
-      'Shop Lv.6 magic: Protera, Invisira, Exit (White) and Thundaga, Quake, Stun (Black) — 13,000 Gil each. Buy Mythril Sword/Axe, but skip most Mythril armor since Mount Gulg showers you with free pieces.',
-      'Paddle west and north up the rivers to Mount Gulg (fight along the river to log all 7 Canoe-only river monsters #051–#057!).',
-      'Remember lava tiles deal 1 HP per step (non-lethal). Sweep B2 (18 chests: Mythril armor set, Great Sword, Hi-Potions, Phoenix Downs), B4 (15 chests: Flame Shield, Ice Brand, Cottage), and B5 (4 chests: Flame Mail guarded by Red Dragon #066).',
-      'Equip Ice Brand (note: Flame Mail resists Ice, NOT Fire!), cast NulBlaze, and defeat Marilith (1,440 HP) to restore the Fire Crystal (115/249 chests).',
+      'Sea route: from Melmond’s port, sail west across the ocean (wrapping around the world map edge) — or south and east around the southern continent — to the southeastern continent’s eastern dock; disembark and walk southwest through forest around the lake into Crescent Lake.',
+      'Circle of Sages & shops: walk northeast behind the magic shops across the bridge into the sage grove and speak to the sage at bottom-right (beside the blue-robed sage) for the Canoe (requires Earth Crystal restored). Buy Lv.6 Protera, Invisira (White) and Thundaga, Quake, Stun (Black — 13,000 Gil ea; Exit requires a promoted White/Red Wizard in Step 12). Skip Mythril armor since Mount Gulg B2 drops a full free set.',
+      'Exact Canoe river-fork route to Mount Gulg: walk west from town into the river and paddle west until you turn north; at the fork ignore the northwest (left) dead-end and take the northeast (right) branch, then take the immediate west (left) fork; at the last fork head west to land southwest of Mount Gulg and walk to the crater. Fight along the rivers to log all 7 Canoe-only monsters (#051–#057)!',
+      'Mount Gulg B1–B2 (lava deals 1 HP/step, non-lethal): B1 (0 chests) — head north, west across lava, and north to the NW stairs. B2 (18 chests) — skip the first door and enter the second (north) vault door; take the first west turn for Mythril Helm (guarded) and south/right for 1,520 Gil (guarded), continue north/west for Great Sword (Fire Elementals), then east at the split for 4,150 Gil. Follow north/west and take the second south path for 1,295 Gil + 1,250 Gil, then continue south into the large 12-chest vault (Mythril Gloves, Helm, Shield, Axe, Hi-Potion, Tent, Phoenix Down, Antidote [Lava Worm], 1,975 / 1,760 [Lava Worm] / 1,520 [Lava Worm] / 1,455 Gil). Exit out the vault’s right/south door and walk west across lava to the B3 stairs.',
+      'B3–B4–B3 transit (0 chests): on B3 walk east to stairs down to an isolated corner of B4; cross southeast over lava to stairs back up to a second section of B3; from there go south, west, south, west to reach B4’s main floor.',
+      'B4 main floor (15 chests across 6 rooms): (1) first north door = 2,750 Gil + Gold Needle (both guarded); (2) west/south at first intersection = single Gil chest; (3) far west room = Flame Shield (guarded), Ice Brand (equip now!), 7,340 Gil (guarded), Antidote, 1,380 Gil; (4) south/east from intersection = guarded 1,150 Gil + 1,155 Gil; (5) east from there = Cottage, 2,000 Gil, Potion; (6) south again = guarded Staff + 1,250 Gil (Fire Lizards), then continue south to B5.',
+      'B5 (4 chests + Marilith): from the center hub go west/northwest first for Flame Mail (guarded by Fire Lizard + Red Dragon #066; DEF 34 body armor — note Flame Mail resists Ice, NOT Fire!). Return to center, sweep the northeast → east → southeast rooms (3× Potion), then walk southwest, heal fully, cast NulBlaze + Protera/Invisira, and defeat Marilith (1,440 HP) for Rekindled Flame (115/249 chests). Exit via the altar portal.',
     ],
     inlineShops: [
       {
@@ -649,7 +660,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         targetShopId: 'shop-crescent-lake',
         shopKinds: 'Weapons · Armor · Items · Lv.6 White & Black Magic',
         recommendedBuys: [
-          { name: 'Protera / Invisira / Exit', cost: '13,000 Gil ea', note: 'Protera + Invisira anchor endgame boss defense; Exit saves long walks', priority: 'essential' },
+          { name: 'Protera / Invisira / Exit*', cost: '13,000 Gil ea', note: 'Protera + Invisira anchor endgame boss defense (*Exit requires White/Red Wizard after Step 12)', priority: 'essential' },
           { name: 'Thundaga', cost: '13,000 Gil', note: 'Dominates Sunken Shrine & Kraken later', priority: 'essential' },
           { name: 'Mythril Sword / Mythril Axe', cost: '3,200 / 3,600 Gil', note: 'Clean frontline upgrade before Ice Brand', priority: 'recommended' },
           { name: 'Buckler', cost: '2,000 Gil', note: 'Shield-slot DEF for Thief or Red Mage', priority: 'optional' },
@@ -714,11 +725,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 130,
     summary: 'Navigate Cavern of Ice’s pitfall floors for 15 chests, survive the lethal Evil Eye for the Levistone, and raise the Airship in Ryukahn Desert.',
     directions: [
-      'Equip Flame Mail and Flame Shield (both resist Ice!) and bring Phoenix Downs + Gold Needles before canoeing north from Crescent Lake’s bay into Cavern of Ice.',
-      'From B1, descend to B2 and immediately grab the 2 chests in the treasure room (Flame Sword, Clothes) BEFORE falling through the floor cracks.',
-      'Drop to B3 and sweep all 8 chests (incl. Ice Armor, Mythril Gloves, 12,350 & 9,900 Gil), then take the stairs back up to B1’s second half for 5 more chests (incl. Ice Shield, Ether, 10,000 & 9,500 Gil).',
-      'Fall through the crack in B1’s long room onto the central B2 island. Heal fully, defeat Evil Eye (#075) guarding the pedestal, and pick up the Levistone (key item, separate from the 15 chests).',
-      'Exit via the pit/stairs (or Exit spell), canoe south to Ryukahn Desert south of Crescent Lake, and step onto the desert to raise the Airship (lands on grass tiles only; 130/249 chests).',
+      'Prep & Canoe route: equip Flame Mail and Flame Shield (both halve Ice damage!) and pack Phoenix Downs + Gold Needles. Sail north from Crescent Lake into the small bay, dock at the river mouth, and canoe north at the 4-way split, following the right/north bend, then west to the final land passage into Cavern of Ice.',
+      'Transit floors (0 chests): on B1 hug the top wall east, then south and west to stairs down; on B2 loop either side to the southwest stairs down to B3; on B3 immediately climb the nearby stairs up to B2’s isolated treasure section.',
+      'B2 Cracked Treasure Room (2 chests — do NOT step on cracks early!): circle the weak ice to open the east chest first (Clothes — triggers Dark Wizards #074 on open in PR!), then loop around to the opposite chest for Flame Sword (Fire + Undead/Regenerative Slayer). Once both chests are looted, deliberately fall through any crack to B3.',
+      'B3 (8 chests — ice spikes deal 1 HP/step): defeat the undead blocking the door, cross the spikes west into the upper room for Ice Armor and Mythril Gloves (guarded). Return to the entry room, cross south-east over spikes and take the narrow south passage west into the 6-chest Gil vault (top: 7,900 / 5,454 / 1,180 Gil; bottom: 9,900 / 5,000 / 12,350 Gil — rightmost chest in each row guarded by Winter Wolves). Exit north to the fork and take the east stairs up to B1’s upper half.',
+      'B1 Upper Section (5 chests) & Evil Eye drop: loot Ether just south of the stairs, then pass south-right through the doors for 10,000 Gil. Exit, loop north then south-east into the long room holding 9,500 Gil, Sleeping Bag, and Ice Shield (130/249 chests). Pre-boss warning: heal to full and ready Silence + Firaga/Thundaga BEFORE stepping on the room’s floor crack—it drops you inside B2’s ring beside Evil Eye (#075, 162 HP, lethal Death/Stone threat!). Defeat it and grab the Levistone (Key Item, separate from the 15 chests).',
+      'Exit & Airship route: step on a B2 crack back to B3 (re-fight the door undead), retrace B3’s east stairs up to B1, walk north past the Ice Shield room, and climb the northeast exit stairs out (Exit spell is only available if already promoted). Return to Crescent Lake, canoe south to the continent’s southern shore, and step onto Ryukahn Desert to raise the Airship (lands on grass tiles only!).',
     ],
     bossCards: [
       {
@@ -730,7 +742,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         resistances: 'Earth',
         keyPrep: 'Phoenix Downs + Gold Needles, Silence or full burst offense.',
         killMoveWarning: 'Casts Death, Kill, Break, and Stone/Death Gaze (~1/10 turns instant lethal!).',
-        tactics: 'Low 162 HP—go all-out on Turn 1 with Firaga/Thundaga/Flare or Silence so it never gets a second turn. (Also spawns at 6% in Flying Fortress 1F–2F.)',
+        tactics: 'Low 162 HP—go all-out on Turn 1 with Firaga/Thundaga and Haste melee or Silence so it never gets a second turn. (Also spawns at 6% in Flying Fortress 1F–2F.)',
         recovery: 'revisitable-dungeon',
       },
     ],
@@ -776,13 +788,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 153,
     summary: 'Prove your courage inside the Citadel of Trials teleporter maze to win the Rat’s Tail, sweep all 13 Dragon Cave chests, and promote all four classes.',
     directions: [
-      'Fly to the northern desert and land near the Citadel of Trials (the Crown from Marsh Cave is required to enter). Speak to the elder on 1F and sit on the NW throne to enter 2F.',
-      '2F teleporter maze route: Room 1 (only) → 2 (only) → 3 (bottom) → 4 (only) → 5 (bottom) → 6 (only) → 7 (rightmost nearest) → 8 (east door for 1 chest [Potion], then south portal → stairs to 3F).',
-      'Watchlist Bestiary tip: Citadel 2F is the best spot in the game (13%) to log #070 Mindflayer! Also guarantees #091 Nightmare.',
-      'On 3F, sweep all 9 chests including Rat’s Tail (Key Item), Healing Staff (free Heal), Gauntlets (free Thundara), Ice Brand, and Ruby Armlet, then defeat the 2× Dragon Zombie guarding the exit throne.',
-      'Fly northwest to the Cardia Islands (Dragon Caves). Loot all 13 encounter-free chests across East Island (7), Marsh Island (3), and West Island (3).',
-      'Enter the northern island’s eastern cave and show the Rat’s Tail to the Dragon King to promote all 4 party members (Token of Courage; 153/249 chests).',
-      'Revisit Cornelia–Crescent Lake right away to teach newly promoted Knight (White Lv.1–3: Cure, Blink, Protect, Silence, NulShock, Invis, Cura, NulBlaze) and Ninja (Black Lv.1–4: Temper, Haste, Fira, Blizzara, Thundara)!',
+      'Approach: fly north (or south to wrap around the map) and land on the grass strip between the two northern deserts, then walk southwest along the outer desert edge into Citadel of Trials (Crown from Marsh Cave required). On 1F speak to the central elder, then walk to the northwest room and sit on the throne to enter 2F.',
+      '2F teleporter maze route (1 chest): Room 1 (only portal) → Room 2 (only) → Room 3 (bottom) → Room 4 (only) → Room 5 (bottom) → Room 6 (only) → Room 7 (closest rightmost) → Room 8 (take the east door for Potion, exit room, walk south to the southernmost portal → stairs up to 3F). Bestiary tip: 2F is the best spot in FF I (13%) to log #070 Mindflayer!',
+      '3F chest traversal (9 chests incl. Rat’s Tail): walk north through the door, defeat the blocking Minotaur Zombie, and open Healing Staff (free party Heal). Sweep the west hall for 3 chests (Ruby Armlet, Ice Brand, Steel Gloves), follow the south hall for 4 chests (Gauntlets [Clay Golem #090 guard; free Thundara!], Cottage, 1,455 Gil, 7,340 Gil), then head east to the throne room for Rat’s Tail (Key Item).',
+      'Pre-boss warning: equip Flame Sword (swap off Ice Brand!) and heal before approaching the exit throne—defeat 2× Dragon Zombie (#092), then sit on the throne to warp back to 1F and exit.',
+      'Cardia Islands — Dragon Caves route (13 encounter-free chests): fly southwest from Citadel of Trials to the five-island Cardia cluster and clear cave-by-cave: (1) East Forest Island (7) — first room holds 1,455 / 2,000 / 2,750 Gil, west room holds X-Potion and 2,750 / 1,520 / 9,500 Gil; (2) Marsh Island (3) — south room holds Elixir, Cottage, 1,000 Gil; (3) West Island (3) — north room holds Tent, southwest/lower room holds Dry Ether and Gold Needle (153/249 chests).',
+      'Class Promotion Sanctuary: fly to the northern two-cave Cardia island, enter its eastern cave, follow the two-floor tunnel to the Dragon King, and present the Rat’s Tail to promote all 4 heroes (Token of Courage).',
+      'Immediate post-promotion spell run: fly back to Cornelia–Crescent Lake right away to teach Knight (White Lv.1–3: Cure, Blink, Protect, Silence, NulShock, Invis, Cura, NulBlaze), Ninja (Black Lv.1–4: Temper, Haste, Fira, Blizzara, Thundara), Black/Red Wizard (Melmond Lv.5 Teleport), and White/Red Wizard (Crescent Lake Lv.6 Exit)!',
     ],
     bossCards: [
       {
@@ -859,12 +871,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 159,
     summary: 'Free the Faerie to obtain Oxyale, buy Lv.7–8 endgame spells in Gaia and Onrac, and raid Waterfall Cavern for Ribbon #1, Defender, and the Warp Cube.',
     directions: [
-      'Fly to the far northeast corner and land near Gaia. Buy Protect Ring (16,000 Gil) and core Lv.7–8 spells (Curaja, Blizzaga, Holy, NulAll), KEEPING 40,000 Gil in reserve!',
-      'Fly west to the Desert Caravan (tiny desert patch northwest of Onrac; land on adjacent grass and walk in) and buy the Bottled Faerie for 40,000 Gil.',
-      'Fly back to Gaia and walk to the northeast spring: releasing the Faerie earns Oxyale (required to breathe underwater).',
-      'Fly to Onrac (western shore of the northern continent) and learn Healaga + NulDeath (30,000 Gil each).',
-      'Before diving underwater, canoe west and north up the river beside Onrac straight behind the waterfall into Waterfall Cavern.',
-      'Walk to the back vault for 6 chests including Ribbon #1 (resists all elements & statuses!), Defender (free Blink), and Wizard’s Staff (free Confuse), then talk to the Lufenian robot for the Warp Cube (159/249 chests).',
+      'Gaia (First Visit): fly to the far northeast corner, land on the grass near the mountain ring, and enter Gaia. Buy Protect Ring (16,000 Gil — vital Instant-Death resist before Mirage Tower Pyrolisks) and Lv.7–8 spells (Curaja, Blizzaga, Break; Holy, NulAll, Stop, Warp — skip Dispel & Kill), KEEPING at least 40,000 Gil in reserve!',
+      'Desert Caravan route: fly east from Gaia (wrapping around the map edge) to the northwest continent’s western desert, land on the grass strip on the south/southeast edge of the desert between two forests, walk north to the small desert patch tucked directly beside the northern forest, and step in to enter the Caravan. Buy the Bottled Faerie (40,000 Gil) — speaking to the merchant again unlocks battle-only stat tonics.',
+      'Gaia Spring route (Oxyale): fly back to Gaia (entering automatically releases the Faerie). Take the left (west) path past the Item Shop, walk north and east past the big house, then follow the lane south, east, and straight north to the northeast spring; speak to the Faerie to receive Oxyale.',
+      'Onrac: fly back to the northwest continent’s southern grass landing, walk northeast into Onrac, and learn Healaga + NulDeath (30,000 Gil each — PR NulDeath shields the whole party from statuses + Earth/Death/Poison/Time/Spirit!).',
+      'Waterfall Cavern exact route (6 chests + Warp Cube): exit Onrac, enter the river directly west of town by Canoe, and paddle straight north behind the waterfall. Inside, follow: north (up), west (left), north, west, north, northwest (up-left), then follow the western corridor south into the single back vault.',
+      'Pre-loot warning: defeat the fixed multi-monster guard pack (watch for Cockatrice petrify and Pyrolisk Death Gaze), open all 6 chests (Ribbon #1, Defender [free Blink], Wizard’s Staff [free Confuse], 13,450 / 6,400 / 5,000 Gil; 159/249 chests), and speak to the Lufenian robot in the vault before leaving to receive the Warp Cube!',
     ],
     inlineShops: [
       {
@@ -957,11 +969,12 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 191,
     summary: 'Explore both the upper mermaid sanctum (Rosetta Stone & Diamond gear) and lower depths (Ribbon #2 & Giant’s Gloves) before defeating Kraken.',
     directions: [
-      'Show Oxyale to the Mermaid at the southeast dock of Onrac to ride the barrel submarine down to Sunken Shrine 3F.',
-      'Bring Gauntlets (free Thundara) and Thundaga—nearly every enemy inside is Aquatic and weak to Lightning (exception: Water Elemental #100 is weak to Ice).',
-      'Upper route first: grab 1 chest on 3F NE, climb to 4F (5 chests: Diamond Armor, Light Axe #1, Mage’s Staff), then sweep 5F’s mermaid floor (13 chests: Rosetta Stone [NE room], Diamond Armlet, Diamond Helm, Diamond Gloves, Diamond Shield).',
-      'Return to 3F (or Exit and re-dive with full MP) for the lower route: grab 3F NW chest (1), loop 2F → 3F → 4F → 3F (2 chests), then clear 2F’s main floor (10 chests: Ribbon #2, Giant’s Gloves [free Saber!], Light Axe #2).',
-      'Descend to 1F (0 chests) and defeat Kraken (1,800 HP) to restore the Water Crystal (Revitalizing Waters; 191/249 chests). Note: If #095 Deepeyes doesn’t spawn here (7%), it’s a common 26% encounter on Finale B3.',
+      'Boarding & prep: walk across the bridges to Onrac’s southeast dock and show Oxyale to the Mermaid to ride the barrel submarine down to Sunken Shrine 3F. Bring Gauntlets (free Thundara) and Thundaga—nearly every foe is Aquatic and weak to Lightning (Water Elemental #100 is weak to Ice; Ghost #099 is weak to Fire/Dia).',
+      'Upper Route — 3F → 4F (6 chests): on 3F walk north past the first pillars, turn east (right) into the side room for 2,000 Gil, then follow north and west to the NE stairs up to 4F. On 4F: walk south and west past the first empty room to the second large room’s middle-west door for 1,300 Gil; exit west and zigzag north for Diamond Armor; hug the western wall south to the SW room for Light Axe #1; go east and take the north fork for Mage’s Staff (free Fira); backtrack and take the south/east fork to the SE room for 12,350 Gil, then climb the adjacent stairs to 5F.',
+      'Upper Route — 5F Mermaid Sanctum (13 chests — ZERO random encounters!): explore safely—room directly north of stairs holds 9,000 Gil, 1,760 Gil, and Diamond Armlet; upper-center-left room holds 2,750 Gil; mid-right rooms hold 4,150 Gil then 5,000 Gil; upper-right-center holds 10,000 Gil + 1,150 Gil; bottom-row left holds Antidote; bottom-right (via the south or far-east corridor) holds Diamond Shield. For the Rosetta Stone: walk above the top-left room and head west off the map edge—the corridor wraps onto the east side; turn south and west into the far-NE vault for Diamond Helm, Diamond Gloves, and the Rosetta Stone!',
+      'Lower Route — Return 3F → 2F/3F/4F/3F loop (3 chests): descend back to 3F (tip: cast Exit now to rest at Onrac Inn with full MP and re-dive via the barrel, or continue directly). From 3F’s entrance go west then north into the NW-side room for 9,900 Gil, then hug the outer wall north to the NW stairs down to 2F. On 2F head northeast to stairs up → take the adjacent 3F stairs up to 4F → walk to 4F’s southeast corner (skip the empty room) and descend to 3F’s inner vault for 1,110 Gil + 1,450 Gil; exit through the south door and go down to 2F’s main floor.',
+      'Lower Route — 2F Main Floor (10 chests): take the first southern/east room for 7,690 Gil (guarded) and 8,135 Gil; walk straight west down the main hall to the SW room for 5,450 Gil, 1,385 Gil (guarded), and Giant’s Gloves (guarded — free Saber!); exit east then go straight north to the far-west upper room for Light Axe #2 (guarded); head east into the top-right room for Ribbon #2, 9,900 Gil (guarded), 7,340 Gil, and 2,750 Gil (191/249 chests). Exit north and west to the NW stairs down to 1F.',
+      '1F Boss Route (0 chests): from the SE arrival stairs head north (or west then north) past the empty light-blue rooms, cross the narrow mid-height bridge straight west into the east side of the large dark western chamber, weave northwest around its inner walls to the top-left exit door, and enter Kraken’s chamber straight north. Heal fully and defeat Kraken (1,800 HP) for Revitalizing Waters, then take the altar portal out. (If #095 Deepeyes skips spawning at 7% here, it’s a 26% encounter on Finale B3.)',
     ],
     bossCards: [
       {
@@ -1012,11 +1025,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 191,
     summary: 'Translate the Rosetta Stone with Dr. Unne, unlock Lufenia’s ultimate Lv.8 spells and Chime, and hunt the rare Tyrannosaur in Yahnikurm Desert.',
     directions: [
-      'Fly back to Melmond and hand the Rosetta Stone to Dr. Unne (standing northeast near the ruined graveyard) to learn the Lufenian language.',
-      'Fly to the eastern continent south of Gaia: land on the grass patch northwest of Lufenia and walk south/east around the mountains into town.',
-      'Buy the two ultimate Lv.8 spells hidden in Lufenia’s northeast shop: Full-Life (40,000 Gil, White Wizard) and Flare (40,000 Gil, Black Wizard). Note Lufenia has NO Item Shop.',
-      'Speak to the Lufenian standing in the southeast corner of town to receive the Chime (opens Mirage Tower).',
-      'Before entering Mirage Tower, sweep Yahnikurm Desert (the great desert surrounding Mirage Tower) until you register #083 Allosaurus and rare overworld predator #103 Tyrannosaur (600 HP).',
+      'Fly back to Melmond, walk to the northeast corner beside the ruined graveyard, and hand the Rosetta Stone to Dr. Unne to learn the Lufenian language.',
+      'Exact Lufenia landing & approach: fly to the eastern continent south of Gaia, land on the grass patch north of Lufenia (east of Yahnikurm Desert beside the mountains), and walk east then south along the forested peninsula into Lufenia.',
+      'Hidden Lv.8 magic shops: walk to the northeast corner of town and pass east through the opening in the trees/fence to reach the tucked-away shops selling Full-Life (40,000 Gil, White Wizard) and Flare (40,000 Gil, Black Wizard). Note Lufenia has NO Item Shop, Inn, or Sanctuary.',
+      'Chime NPC: walk down to the southeast corner of town and speak to the Lufenian standing there to receive the Chime (unseals Mirage Tower).',
+      'Desert approach & rare hunt: return to the Airship, land on the grass strip along the south/west edge of Yahnikurm Desert, and walk north toward Mirage Tower—patrol the desert (or adjacent landing grass) until you log #083 Allosaurus and #103 Tyrannosaur (600 HP; boosted to 9% in PR vs. 1/64 NES).',
     ],
     inlineShops: [
       {
@@ -1069,12 +1082,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 242,
     summary: 'Climb Mirage Tower (18 chests) and Flying Fortress (33 chests + Adamantite), hunt the super-rare 1% Warmech on the 5F bridge, and defeat Tiamat.',
     directions: [
-      'Stock Hi-Potions, Ethers, Phoenix Downs, and Cottages, then enter Mirage Tower in the center of Yahnikurm Desert using the Chime.',
-      'Mirage Tower: loot 1F (8 chests: Aegis Shield, Vorpal Sword, Healing Helm #1, 18,010 Gil) and 2F (10 chests: Dragon Mail, Sun Blade, Thor’s Hammer). On 3F, defeat Blue Dragon (#107) and step onto the Warp Cube pad to reach Flying Fortress (triggers Adventurous Wayfarer if all 27 locations visited!).',
-      'Flying Fortress 1F (10 chests: Razer, Protect Ring, Healing Helm #2), 2F (9 counted chests: Ribbon #3, White Robe, Black Robe, Diamond Shield, Diamond Gloves + Adamantite Key Item in SW room!), and 3F (14 chests: Protect Ring, Protect Cloak, Sasuke’s Blade).',
-      '4F looping maze solution: from the entrance, walk 2 rooms left and 2 rooms south to reach the stairs up to 5F.',
-      '5F Bridge — WARMECH (#118) HUNT: Before fighting Tiamat, pace the 5F bridge with Encounters ON until Warmech spawns (1% in PR; 3/64 on US NES). Heal after every fight and use Quick Save!',
-      'Once Warmech is logged, defeat Tiamat (2,400 HP) at the end of the bridge to restore the Wind Crystal (Wind’s Caress; 242/249 chests).',
+      'Restock Hi-Potions, Ethers, Phoenix Downs, Gold Needles, and Cottages at Gaia/Onrac, then enter Mirage Tower in the center of Yahnikurm Desert using the Chime.',
+      'Mirage Tower 1F (8 chests): enter the central door straight ahead, weave north/west around the inner columns for Tent (far-left alcove), follow the inner wall to the central 5-chest cluster (Aegis Shield, 2,750 Gil, 18,010 Gil, Vorpal Sword, 3,400 Gil), then walk along the lower columns east for Healing Helm #1 (gap between right walls) and 1,300 Gil (NE inner corner). Return to the entry hall and take the west (left) door to the 2F stairs.',
+      'Mirage Tower 2F–3F (10 chests + Blue Dragon): on 2F circle the outer ring through the column openings, slip through the small gap in the inner wall, and enter the central vault for all 10 chests (13,000 / 12,350 / 7,900 / 8,135 / 7,600 / 10,000 Gil, Thor’s Hammer [free Thundara], Cottage, Sun Blade, Dragon Mail). Exit out the vault’s lower-right door and hug the outer wall around to the robot and 3F stairs. On 3F circle to the south door, defeat the fixed Blue Dragon (#107, 454 HP — tip: cast Exit if low on MP before ascending!), then step onto the central warp pad with the Warp Cube to reach Flying Fortress (triggers Adventurous Wayfarer if all 27 locations visited!).',
+      'Flying Fortress 1F (10 chests — 4-way hub): clear south room first (Razer — free Scourge), east 5-chest room (5,000 Gil, Protect Ring, 6,720 Gil, Healing Helm #2, 1,180 Gil), and west 4-chest room (9,900 Gil, Potion, 4,150 Gil, 7,900 Gil), then take the north corridor warp pad to 2F. (Leaving early in PR via Exit requires re-climbing Mirage Tower.)',
+      'Flying Fortress 2F (9 counted chests + Adamantite — 6-room compass hub): walk south into the center hub and sweep clockwise—NE: Diamond Gloves; East: Ribbon #3, Diamond Shield; SE: White Robe (free Invisira), Black Robe (free Blizzara); SW: Adamantite (Key Item — excluded from the 249 chest count!); West: 1,380 Gil, 13,000 Gil; NW: Mythril Helm, Cottage. Take the south central path to the 3F warp pad.',
+      'Flying Fortress 3F–4F (14 chests + looping maze): inspect the central observation window/robot for the four-element convergence clue, then clear North (9,000 Gil, Protect Ring, Potion, 5,450 Gil), East (6,400 Gil, Gold Needle, Clothes, 9,500 Gil, Protect Cloak, 8,135 Gil), and West (Gold Needle, 4,150 Gil, 3,400 Gil, Sasuke’s Blade — 242/249 chests!). Step directly south of the west room to the 4F warp pad. On 4F’s looping grid, walk 2 rooms west (left) and 2 rooms south (or 2 north and 2 west) from the entry pad to reach the 5F warp pad.',
+      '5F Bridge — #118 WARMECH HUNT (1% PR) & TIAMAT: heal up and pace the 5F bridge with Encounters ON (Quick Saving after fights) until Warmech (#118) spawns—buff 2–3 turns max and burst before a 3.85% PR Flee roll! Once Warmech is logged, heal to full, walk north to defeat Tiamat (2,400 HP; Wind’s Caress), and step onto the altar portal to exit straight to the world map.',
     ],
     bossCards: [
       {
@@ -1169,6 +1183,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'pickup-rare-warmech',
       ],
     },
+    editionNote: 'PR vs. Legacy Fortress Deltas: Warmech spawns at 1% (1/100) with a PR-only 3.85% Flee roll (vs. 3/64 US NES and 1/64 JP/GBA/PSP, no flee). On PSP, stepping back onto the 1F arrival pad with the Warp Cube returned you to Mirage Tower; in PR, use Exit (or Tiamat’s altar portal) and re-climb Mirage Tower if departing early. PR also boosted legacy 180/880 Gil Fortress chests to 1,180/1,380 Gil.',
     checkId: 'check-step-16',
   },
   {
@@ -1184,11 +1199,11 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 242,
     summary: 'Forge the legendary Excalibur with Smyth, equip all three Ribbons plus NulAll protection, reach Lv.50, and stock full supplies for the final descent.',
     directions: [
-      'Fly back to Mount Duergar (west of Cornelia) and deliver the Adamantite to Smyth in the northern room to forge Excalibur (Knight-exclusive; unlocks Sword of Myth).',
-      'Equip your 3 Ribbons (Waterfall Cavern, Sunken Shrine 2F, Flying Fortress 2F) across three party members—keep NulAll / NulDeath ready for the 4th member so Earth-element instant KO cannot pierce them!',
-      'Verify you have all 12 spell-casting gear items in your inventory (especially Giant’s Gloves, White Robe, Healing Staff, Healing Helms, and Defender).',
-      'Restock to max Ethers, Hi-Potions, Phoenix Downs, Gold Needles, Remedies, and Cottages at Gaia or Crescent Lake (save any Elixirs and Dry Ethers for the final floor).',
-      'Train to Lv.50 across all four heroes (Seasoned Hero) and verify your world map shows 242/249 chests before entering the Chaos Shrine.',
+      'Mount Duergar blacksmith route: fly back to Mount Duergar (west-northwest of Cornelia), enter the cave, walk straight north toward the first treasure room, turn west (left) into the adjacent smithy room, and speak to Smyth with the Adamantite to forge Excalibur (45 ATK, Knight-exclusive; unlocks Sword of Myth). Equip it immediately!',
+      'Ribbon & Earth-KO prep: equip all 3 Ribbons (Waterfall Cavern, Sunken Shrine 2F, Flying Fortress 2F) across three heroes (prioritize mages). In the final battle, protect your non-Ribbon 4th hero with single-target NulAll or party-wide NulDeath so Earth-element instant KO (Earthquake — NOT blocked by Protect Ring!) cannot pierce them.',
+      'Spell-casting gear audit: confirm all 12 PR spell-casting items are in your inventory and custom-sort top picks (Giant’s Gloves [Saber], White Robe [Invisira], Black Robe [Blizzara], Healing Staff & Healing Helms [Heal], Light Axes [Diara], Defender [Blink]) to the top of your Item menu for no-equip Battle → Item casting.',
+      'Final restock (Gaia or Onrac — Melmond and Lufenia have no Item Shops): carry 20+ Phoenix Downs, 10+ Gold Needles, deep stacks of Ethers, Hi-Potions, Remedies, and Cottages; save Elixirs and Dry Ethers for the final floor.',
+      'Train to Lv.50 across all four heroes (Seasoned Hero) and confirm your world map shows 242/249 chests before entering Chaos Shrine.',
     ],
     inlineShops: [
       {
@@ -1232,6 +1247,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         'pickup-finale-prep',
       ],
     },
+    editionNote: 'GBA / PSP / iOS Bonus Dungeons Absent in PR: Dawn of Souls (GBA), 20th Anniversary (PSP), and legacy iOS added four Soul of Chaos dungeons (Earthgift Shrine, Hellfire Chasm, Lifespring Grotto, Whisperwind Cove) plus PSP/iOS Labyrinth of Time (Chronodia) and a 4th Ribbon. Pixel Remaster includes NONE of these bonus dungeons (128 Bestiary entries, 3 Ribbons, 249 chests)—proceed straight to Chaos Shrine once prepped.',
     checkId: 'check-step-17',
   },
   {
@@ -1248,13 +1264,13 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
     cumulativeChests: 249,
     summary: 'Open the Dark Crystal seal, collect the final seven chests including the legendary Masamune (249/249), clear the four altar guardians, and vanquish the final boss.',
     directions: [
-      'Walk into the central hall of Chaos Shrine and inspect the Dark Crystal to open the final sanctum.',
-      'Ascend 1F → 2F → 3F: defeat the fixed Death Eye (#121) guard, grab 2 chests (Dry Ether, Elixir), and play the Lute at the stone tablet to reveal the descending staircase. (3F is also the best 33% spot for #108 Green Dragon!)',
-      'Descend 3F → 2F (log #120 Rhyos, 34%!) → 1F → B1: defeat the Final Sanctum B1 Guardian (#124 — weak to Holy/Diaja, not Fire!).',
-      'B2: BEFORE fighting the floor boss, clear all 4 side-room chests (Protect Ring, Sasuke’s Blade, Protect Cloak, Elixir), then defeat the Final Sanctum B2 Guardian (#125 — resists Ice, swap off Ice Brand!).',
-      'B3: Log #095 Deepeyes (26% here!) if still missing, then defeat the Final Sanctum B3 Guardian (#126 — no Lightning weakness!).',
-      'B4: Log #123 Iron Golem (13% total in PR: 7% single + 6% double formation; HP 304, DEF 100, MDef 143 — hit with Lightning or Flare/Holy), detour to the far southeast room for MASAMUNE (chest 249/249 — Legendary Treasure Hunter!), equip it on your Master/Ninja/Wizard, and defeat the Final Sanctum B4 Guardian (#127).',
-      'B5: Top off HP/MP with Elixirs/Dry Ethers, Quick Save, and confront the 20,000 HP final boss (#128). Save your clear-star file after the credits—everything remains accessible for post-game cleanup!',
+      'Entry & 1F → 2F: enter Chaos Shrine’s central hall and inspect the Dark Crystal to enter the final sanctum (the warp behind you exits anytime; defeated floor guardians do NOT respawn in PR). Exit the central room south, immediately turn east (right) past the pillars, and follow south-east to the SE corner stairs up to 2F. On 2F walk straight east into the walled stairs up to 3F (log #120 Rhyos, 34% on 2F!).',
+      '3F (2 chests) → Return 2F → 1F: from 3F’s NW landing walk south past the second enclosure, turn east toward center, and follow the pillars north to the central door. Pre-trigger warning: entering forces a fixed Death Eye (#121) battle! Defeat it, open Dry Ether and Elixir (244/249 chests), and inspect the central stone tablet to play Princess Sarah’s Lute and lower the ladder (3F is also the premier 33% spot for #108 Green Dragon). Back on 2F’s outer ring, exit the room, head west, and follow the columns north to the NW corner stairs down to 1F’s northern corridor; walk straight west across the top hallway to the NW corner stairs down to B1.',
+      'B1 (0 chests — B1 Guardian): follow the outer edge north, then east across the top (ignoring the inner pillar fork), and follow the east wall south past an empty door to the SE corner stairs. Heal fully before stepping onto the yellow orb/stairs to defeat the Final Sanctum B1 Guardian (#124 — weak to Holy/Diaja/Light Axe, NOT Fire!), then descend to B2.',
+      'B2 (4 chests BEFORE boss!): exit the B1 stair enclosure south, go west through the pillars, head north through the northern wall door, cross east inside the upper hall, and exit through the south-right door; continue south through the pillars to the red orb—SKIP the orb for now and walk south past it to the twin treasure doors. Left (west) door: grab Protect Ring against the upper wall, exit the room’s SW corner door, and follow the long outer corridor south and east into the secluded chamber for Sasuke’s Blade; backtrack to the twin doors. Right (east) door: grab Protect Cloak against the upper wall, then follow the long eastern corridor all the way right to the far-east alcove for Elixir (248/249 chests!). Return to the red orb, swap off Ice Brand (boss resists Ice!), heal fully, and defeat the Final Sanctum B2 Guardian (#125) to descend to B3.',
+      'B3 (0 chests — B3 Guardian): from the NW stairs pass through the upper-left room (enter left door, exit right door), head east past the statue room and south through the 4-pillar hall, loop around either side C-shaped wing into the central three-tablet chamber, exit through its southern doors down the pillared hall, and follow the bottom pillar row east to the SE corner blue orb (log #095 Deepeyes, 26% here, if still missing!). Heal, layer NulShock + Protera/Invisira, and defeat the Final Sanctum B3 Guardian (#126 — no Lightning weakness!) to descend to B4.',
+      'B4 — #123 Iron Golem, Masamune Detour (Chest 249/249) & B4 Guardian: hunt #123 Iron Golem here (13% combined in PR: 7% ×1 + 6% ×2; HP 304, DEF 100, MDef 143 — hit with Thundaga/Flare/Holy). Masamune detour: from the NW square loop, take the vertical bridge south to the SW loop, cross east to the SE loop, and follow the diagonal zigzag corridor southeast into the isolated room for MASAMUNE (chest 249/249 — Legendary Treasure Hunter!; equip on any class—keep a Master bare-handed if unarmed ATK is higher). Boss route: backtrack along the zigzag corridor to the SE loop → west to the SW loop → north to the NW loop → cross the upper horizontal bridge east to the NE loop → heal fully at the NE corner, stack all 4 Nul* spells, and defeat the Final Sanctum B4 Guardian (#127) to descend to B5.',
+      'B5 Finale: circle around the central chamber (note: PR B5 still has random encounters) and enter from the south door. Top off HP/MP with Elixirs/Dry Ethers, confirm 3 Ribbons + Excalibur + Masamune, Quick Save, and confront the 20,000 HP final boss (#128). Save your clear-star file after the credits—all 249 chests and 128 Bestiary entries remain open for post-game cleanup!',
     ],
     bossCards: [
       {
@@ -1363,7 +1379,7 @@ export const WALKTHROUGH_STEPS: readonly WalkthroughStep[] = [
         recovery: 'revisitable-dungeon',
       },
     ],
-    editionNote: 'NES final boss had 2,000 HP (PS1 Origins: 4,000 HP); GBA, PSP, and Pixel Remaster all use 20,000 HP (PR uses un-cycled flat AI rolls).',
+    editionNote: 'PR vs. NES/GBA/PSP/iOS Finale Deltas: NES final boss had 2,000 HP (PS1 Origins: 4,000 HP); GBA/PSP/PR use 20,000 HP (PR replaces legacy deterministic cycles with flat per-turn AI rolls). PR replaces B2’s GBA/PSP Megalixir chest with an Elixir, omits the PSP/iOS Labyrinth of Time secret north door inside Chaos Shrine (and Chronodia), retains random encounters on B5, and keeps defeated finale floor guardians cleared if you Exit to restock.',
     checkId: 'check-step-18',
   },
 ];
