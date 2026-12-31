@@ -464,11 +464,11 @@ export default function App() {
                 updatePreferences({ theme: theme === 'dark' ? 'light' : 'dark' })
               }
               className="ff-rail-btn"
-              aria-label={`Switch to ${theme === 'dark' ? 'Cornelia Chronicle light' : 'Midnight Cornelia dark'} theme`}
+              aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
               title={
                 theme === 'dark'
-                  ? 'Switch to Cornelia Chronicle (Light)'
-                  : 'Switch to Midnight Cornelia (Dark)'
+                  ? 'Switch to light theme'
+                  : 'Switch to dark theme'
               }
             >
               {theme === 'dark' ? (

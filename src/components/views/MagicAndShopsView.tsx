@@ -207,13 +207,13 @@ export function MagicAndShopsView({
         </div>
 
         <div className="space-y-4 p-4 sm:p-5">
-          {/* Vancian Slot Rule Callout */}
+          {/* Spell Slot Rule Callout */}
           <div className="ff-panel-muted flex flex-wrap items-center justify-between gap-3 p-3 text-xs">
             <p className="leading-relaxed text-ink-secondary">
               <strong className="text-ink">
                 {platform === 'gba-psp'
                   ? 'GBA / PSP MP Pool vs. Pixel Remaster:'
-                  : 'Pixel Remaster Vancian Magic Slots:'}
+                  : 'Pixel Remaster Magic Slots:'}
               </strong>{' '}
               Each tier has 4 spells, and a caster holds up to <strong className="text-ink">3 of 4 per tier</strong> (forgettable anytime from the Magic menu). Starred spells mark the top 3-per-tier picks for most parties.
             </p>

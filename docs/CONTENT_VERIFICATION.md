@@ -234,3 +234,12 @@ Per `FACT_CHECK_PROTOCOL.md §1A`, every single one of the **18 chronological st
 - **GBA/PSP/iOS Exclusive Dungeons (Out of Scope for PR Walkthrough):** Soul of Chaos (Earthgift Shrine, Hellfire Chasm, Lifespring Grotto, Whisperwind Cove) and PSP/iOS Labyrinth of Time (Chronodia) are intentionally **not** routed in the Pixel Remaster walkthrough; they are fenced in Steps 17–18 `editionNote` and summarized in `src/data/achievementsAndEditions.ts` (`EDITION_DELTAS`). Parity is claimed for the **Pixel Remaster main walkthrough (Steps 01–18)** only, not for GBA/PSP/iOS bonus dungeons.
 - **Mount Gulg B4 Room 2 Minor Gil Variance:** Mullinsc6197, PSNProfiles (`16575`), and sephirosuy record `1,760 Gil`, whereas Vorxu’s caption records `1,750 Gil` (GCGX omits the unguarded Room 2 chest from its guarded table). Left qualitative ("single Gil chest") in Step 10 rather than asserting an unresolved 10-Gil delta.
 - **Browser Spot-Check Pending Parent Verification:** Per Phase 3 Batch 1 parallel rules, full build/typecheck/lint/test/audit runs and browser spot-check evidence for changed walkthrough steps are executed by the parent integration owner after slice completion.
+
+---
+
+## Unknown / Unverified Data
+
+Every verified stat, chest count, shop price, spell effect, drop rate, and boss AI roll in `src/data/*` is backed by ≥2 independent Pixel Remaster sources. The following minor items remain unresolved or platform-variant and are intentionally omitted or kept qualitative on screen:
+
+- **Mount Gulg B4 Room 2 Single Gil Chest (`1,760 Gil` vs. `1,750 Gil`):** Mullinsc6197, PSNProfiles (`16575`), and sephirosuy list `1,760 Gil`, whereas Vorxu’s walkthrough caption lists `1,750 Gil`, and GCGX’s guarded-chest table omits unguarded chests. Kept qualitative ("single Gil chest") in Step 10 (`src/data/walkthrough.ts`) rather than asserting an unconfirmed 10-Gil difference.
+- **Matoya’s Broom World-Map Shortcut Input (Platform-Dependent):** The exact button combination varies by platform and controller layout in Pixel Remaster (e.g., Cancel + L-shoulder on standard controllers, keyboard/touch equivalents differ). Described as a platform-dependent shortcut in Step 3 (`src/data/walkthrough.ts`) rather than pinning a single hard-coded binding.

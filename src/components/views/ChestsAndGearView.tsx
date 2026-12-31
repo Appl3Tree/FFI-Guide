@@ -689,7 +689,7 @@ export function ChestsAndGearView({
               </div>
 
               <div className="ff-panel-muted p-3 text-xs leading-relaxed text-ink-secondary">
-                <strong className="text-ink">Battle &rarr; Item Rule:</strong> Any party member can cast the spell from all 12 items directly out of inventory <strong className="text-ink">without equipping them</strong> (and item-cast damage/healing scales with the user&apos;s INT in PR). <strong className="text-ink">Equip Eligible</strong> below indicates who can wear the item for passive stats/resistances.
+                <strong className="text-ink">Battle &rarr; Item Rule:</strong> Any party member can cast the spell from all 12 items directly out of inventory <strong className="text-ink">without equipping them</strong> (and item-cast damage/healing scales with the user&apos;s INT in Pixel Remaster). <strong className="text-ink">Equip Eligible</strong> below indicates who can wear the item for passive stats/resistances.
               </div>
 
               {filteredGear.length === 0 ? (

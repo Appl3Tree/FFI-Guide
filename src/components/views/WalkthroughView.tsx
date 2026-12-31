@@ -15,10 +15,10 @@ import {
 } from 'lucide-react';
 import { ACHIEVEMENT_BY_ID } from '../../data/achievementsAndEditions';
 import { BESTIARY_BY_NO } from '../../data/bestiary';
-import { CHEST_LOCATION_BY_ID } from '../../data/equipmentAndChests';
+import { CHEST_LOCATION_BY_ID, JOB_CLASSES } from '../../data/equipmentAndChests';
 import { SPELL_BY_ID } from '../../data/magicAndShops';
 import { PLAYSTYLE_META, evaluateGate, getPlaystyleSummary } from '../../data/progressIds';
-import { WALKTHROUGH_STEPS } from '../../data/walkthrough';
+import { WALKTHROUGH_BY_ID, WALKTHROUGH_STEPS } from '../../data/walkthrough';
 import type { UseWakeLockResult } from '../../hooks/useWakeLock';
 import { resolveSpoilerText } from '../../lib/spoiler';
 import type {
@@ -69,6 +69,22 @@ const PICKUP_CATEGORY_LABELS: Record<RoutePickupCheck['category'], string> = {
   'rare-spawn': 'Rare Spawn',
   minigame: 'Minigame',
 };
+
+const CLASS_CHANGE_STEP_ORDER = WALKTHROUGH_BY_ID['step-12-citadel-bahamut'].order;
+
+const STARTER_SPELL_CLASSES: ReadonlyMap<string, string> = (() => {
+  const bySpell = new Map<string, string>();
+  for (const job of JOB_CLASSES) {
+    for (const tier of job.spellAccessMatrix.tiers) {
+      for (const spellName of tier.baseSpells) {
+        const key = `${tier.school}:${tier.level}:${spellName}`;
+        const previous = bySpell.get(key);
+        bySpell.set(key, previous ? `${previous}, ${job.starterName}` : job.starterName);
+      }
+    }
+  }
+  return bySpell;
+})();
 
 export function WalkthroughView({
   checked,
@@ -341,7 +357,7 @@ export function WalkthroughView({
                     <span>All Preparation Gates Cleared</span>
                   </p>
                   <p className="text-xs text-ink-secondary">
-                    Every chest sweep, Mystic Key door, Class Change, and finale prep check is complete.
+                    You’ve finished every preparation checklist for this playstyle.
                   </p>
                 </div>
               </div>
@@ -483,6 +499,7 @@ export function WalkthroughView({
           {visibleSteps.map((step) => {
             const stepDone = Boolean(checked[step.checkId]);
             const crystal = CRYSTAL_LABELS[step.crystalTag];
+            const showPromotedClasses = step.order >= CLASS_CHANGE_STEP_ORDER;
             const linkedMonsters = (step.linkedBestiaryNos ?? [])
               .map((no) => BESTIARY_BY_NO[no])
               .filter((m): m is NonNullable<typeof m> => Boolean(m));
@@ -532,7 +549,7 @@ export function WalkthroughView({
                         <strong>Area:</strong> {step.location}
                       </span>
                       <span className="font-mono">
-                        <strong>Rec. Lv:</strong> {step.recommendedLevel}
+                        <strong>Recommended:</strong> {step.recommendedLevel}
                       </span>
                       <span className="font-mono text-amber-200">
                         <strong>Chests:</strong>{' '}
@@ -792,7 +809,7 @@ export function WalkthroughView({
                               checked={Boolean(checked[spell.id])}
                               onToggle={() => onToggleChecked(spell.id)}
                               compact
-                              monoTag={`${spell.school === 'white' ? 'W' : 'B'} Lv${spell.level}`}
+                              monoTag={`${spell.school === 'white' ? 'White' : 'Black'} · Lv. ${spell.level}`}
                               label={spell.name}
                               badge={
                                 <span className="font-mono text-[11px] font-bold text-gold">
@@ -803,7 +820,10 @@ export function WalkthroughView({
                                 <>
                                   <span className="block text-ink-secondary">{spell.effect}</span>
                                   <span className="block">
-                                    {spell.town} · {spell.classes}
+                                    {spell.town} ·{' '}
+                                    {showPromotedClasses
+                                      ? spell.classes
+                                      : STARTER_SPELL_CLASSES.get(`${spell.school}:${spell.level}:${spell.name}`)}
                                   </span>
                                 </>
                               }
@@ -858,7 +878,7 @@ export function WalkthroughView({
                           : 'ff-panel-muted text-ink-secondary'
                       }`}
                     >
-                      <strong className="text-ink">Edition Note (PR vs. GBA / PSP):</strong>{' '}
+                      <strong className="text-ink">Edition Note (Pixel Remaster vs. GBA / PSP):</strong>{' '}
                       {step.editionNote}
                     </div>
                   )}

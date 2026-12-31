@@ -109,7 +109,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     category: 'mastery',
     xboxIncluded: true,
     linkedStepId: 'step-17-excalibur-final-prep',
-    tip: 'Promote Warrior/Thief BEFORE heavy grinding so Knight/Ninja gain MP charges per level. PR 4x EXP Boost does not disable achievements.',
+    tip: 'Promote Warrior and Thief BEFORE heavy grinding so Knight and Ninja gain spell charges per level. Pixel Remaster’s 4x EXP Boost does not disable achievements.',
   },
   {
     id: 'ach-apprentice-warrior',
@@ -191,7 +191,7 @@ export const ACHIEVEMENTS: readonly AchievementEntry[] = [
     condition: 'Obtained 100,000 gil (cumulative).',
     category: 'collectible',
     xboxIncluded: true,
-    tip: 'Guaranteed well before Lufenia/Flying Fortress; PR Gil Boost (up to 4x) does not disable trophies.',
+    tip: 'Guaranteed well before Lufenia and the Flying Fortress; Pixel Remaster’s Gil Boost (up to 4x) does not disable trophies.',
   },
   {
     id: 'ach-rookie-treasure-hunter',
@@ -240,9 +240,9 @@ export const ACHIEVEMENT_BY_ID: Readonly<Record<string, AchievementEntry>> = Obj
 export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
   {
     id: 'delta-magic-system',
-    title: 'Vancian Spell Charges vs. Unified MP Pool',
+    title: 'Per-Tier Spell Charges vs. Unified MP Pool',
     editions: 'Pixel Remaster & NES vs. GBA Dawn of Souls / PSP 20th Anniversary',
-    pixelRemasterStatus: 'Vancian Charges Restored (Max 9/tier mages, 4/tier Knight & Ninja)',
+    pixelRemasterStatus: 'Per-Tier Spell Charges Restored (Max 9/tier mages, 4/tier Knight & Ninja)',
     details: 'Pixel Remaster restores classic per-level spell charges (3 of 4 spells per tier, forgettable anytime) with Ethers (+1 charge/tier) and Dry Ethers (+5/tier). GBA & PSP replaced charges with a single shared MP pool.',
   },
   {
@@ -263,7 +263,7 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     id: 'delta-ribbons-and-gear',
     title: 'Ribbon Count & Spell-Casting Gear Baseline',
     editions: 'Pixel Remaster vs. GBA / PSP',
-    pixelRemasterStatus: 'Exactly 3 Ribbons & 12 Spell-Casting Items in PR',
+    pixelRemasterStatus: 'Exactly 3 Ribbons & 12 Spell-Casting Items in Pixel Remaster',
     details: 'Pixel Remaster contains exactly 3 Ribbons (Waterfall Cavern, Sunken Shrine 2F, Flying Fortress 2F) and 12 spell-casting equipment pieces. GBA & PSP add a 4th Ribbon and bonus staves/weapons inside Soul of Chaos.',
   },
   {
@@ -300,21 +300,21 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
     title: 'Warmech (#118), Iron Golem (#123) & Peninsula of Power',
     editions: 'NES vs. GBA / PSP vs. Pixel Remaster',
     pixelRemasterStatus: 'Warmech 1% (3.85% Flee) · Iron Golem 7%+6%=13% · Peninsula Removed',
-    details: 'Warmech spawns at 1/100 (1%) on Flying Fortress 5F in PR (vs. 3/64 US NES, 1/64 JP/GBA/PSP) and uses 48.08% Attack / 48.08% Nuke / 3.85% Flee (older editions: 75% Attack / 25% Nuke, no flee). Iron Golem on Finale B4 jumped from 1/64 NES rarity to 13% total (7% single + 6% double formation). The classic NE-of-Pravoka Peninsula of Power grinding tile was removed in PR.',
+    details: 'Warmech spawns at 1% (1/100) on Flying Fortress 5F in Pixel Remaster (vs. ~4.7% (3/64) on US NES and ~1.6% (1/64) on JP/GBA/PSP) and uses 48.08% Attack / 48.08% Nuke / 3.85% Flee (older editions: 75% Attack / 25% Nuke, no flee). Iron Golem on Finale B4 jumped from ~1.6% (1/64) NES rarity to 13% total (7% single + 6% double formation). The classic northeast-of-Pravoka Peninsula of Power grinding tile was removed in Pixel Remaster.',
   },
   {
     id: 'delta-spell-fixes',
-    title: 'Intelligence Scaling, Spell Bug Fixes & PR Quirks',
+    title: 'Intelligence Scaling, Spell Bug Fixes & Pixel Remaster Quirks',
     editions: 'NES (Bugged) vs. GBA / PSP / Pixel Remaster (Fixed)',
     pixelRemasterStatus: 'INT Scales Spells & Gear · Temper/Saber/Focus Fixed · Fear No-Op · Boss Dispel Immune',
-    details: 'Pixel Remaster fixes NES broken Intelligence scaling (now boosts spells AND Battle → Item spell gear) and fixes Temper, Saber, Focus, and Focara. PR quirks: Fear does nothing (Morale removed), Dispel fails on bosses, Sleep can wake on its application turn, enemies roll randomized AI instead of fixed cycles, and a flat 9-enemy cap applies regardless of sprite size.',
+    details: 'Pixel Remaster fixes the NES Intelligence scaling bug (INT now boosts spells AND Battle → Item spell gear) and fixes Temper, Saber, Focus, and Focara. Pixel Remaster quirks: Fear does nothing (Morale was removed), Dispel fails on bosses, Sleep can wake on the same turn it lands, enemies roll randomized AI instead of fixed cycles, and up to 9 enemies can appear regardless of sprite size.',
   },
   {
     id: 'delta-final-boss-and-qol',
-    title: 'Final Boss (20,000 HP) PR Random AI vs. Legacy Cycles & QoL',
-    editions: 'NES (2,000 HP) / PS1 (4,000 HP) vs. GBA/PSP/PR (20,000 HP)',
+    title: 'Final Boss (20,000 HP) Random AI vs. Legacy Cycles & Conveniences',
+    editions: 'NES (2,000 HP) / PS1 (4,000 HP) vs. GBA / PSP / Pixel Remaster (20,000 HP)',
     pixelRemasterStatus: '20,000 HP Flat Random AI (No Cycles) · 0x–4x Boosts Safe',
-    details: 'PR removes the GBA/PSP deterministic magic cycle (Blizzaga→Slowra→Thundaga→Curaja→Haste→Firaga→Blizzara→Flare) and ability cycle (Blaze→Tsunami→Cyclone→Earthquake) in favor of flat per-turn rolls. Earthquake (2%) is Earth-element instant KO blocked by Ribbon/NulAll/NulDeath, NOT Protect Ring. PR also adds chest maps, Auto-Battle, Quick Save, Encounter Toggle, and 0x–4x Boosts without disabling achievements.',
+    details: 'Pixel Remaster replaces the GBA/PSP fixed magic cycle (Blizzaga→Slowra→Thundaga→Curaja→Haste→Firaga→Blizzara→Flare) and ability cycle (Blaze→Tsunami→Cyclone→Earthquake) with flat per-turn rolls. Earthquake (2%) is an Earth-element instant KO blocked by Ribbon, NulAll, or NulDeath — NOT Protect Ring. Pixel Remaster also adds chest maps, Auto-Battle, Quick Save, Encounter Toggle, and 0x–4x Boosts without disabling achievements.',
     comparisonTable: [
       {
         label: 'Attack (2-hit + Paralysis)',

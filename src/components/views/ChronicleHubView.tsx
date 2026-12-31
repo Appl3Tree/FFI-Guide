@@ -150,7 +150,7 @@ export function ChronicleHubView({
                   Final Fantasy I · Four Crystals 100% Guide
                 </h1>
                 <p className="max-w-2xl text-xs leading-relaxed text-blue-100 sm:text-sm">
-                  Pixel Remaster baseline with all 249 treasure chests, 128 bestiary entries, 64 Vancian spells,{' '}
+                  Pixel Remaster baseline with all 249 treasure chests, 128 bestiary entries, 64 spells,{' '}
                   {spoilerSafe ? 'Class Change' : 'Bahamut Class Change'}, 15-Puzzle, and 24 achievements—plus Dawn of Souls (GBA) &amp; 20th Anniversary (PSP) edition notes.
                 </p>
               </div>
@@ -375,7 +375,7 @@ export function ChronicleHubView({
             aria-label="Spells tracked"
           />
           <p className="text-xs text-ink-muted">
-            32 White + 32 Black Vancian spells, all 8 towns + Desert Caravan tonics, and Inn/Sanctuary prices.
+            32 White + 32 Black spells, all 8 towns + Desert Caravan tonics, and Inn/Sanctuary prices.
           </p>
         </button>
 
@@ -431,7 +431,7 @@ export function ChronicleHubView({
       </section>
 
       {/* Verified FF I Progression Schematic SVG */}
-      <section className="ff-window p-4 sm:p-5" aria-label="Verified FF I Progression Schematic">
+      <section className="ff-window p-4 sm:p-5" aria-label="Walkthrough route">
         <WorldRouteSchematic
           steps={orderedSteps}
           checked={checked}

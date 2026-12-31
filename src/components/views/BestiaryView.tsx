@@ -112,7 +112,7 @@ export function BestiaryView({
               </h1>
               <p className="mt-1 text-xs text-blue-100 sm:text-sm">
                 Complete #001 Goblin through{' '}
-                {spoilerSafe ? '#128 The True Final Boss' : '#128 Chaos'} reference—zero permanent missables; bestiary saves globally across files in PR.
+                {spoilerSafe ? '#128 The True Final Boss' : '#128 Chaos'} reference—zero permanent missables; bestiary saves globally across files in Pixel Remaster.
               </p>
             </div>
             <div className="rounded bg-white/10 px-3 py-1.5 text-right font-mono text-xs text-amber-200">

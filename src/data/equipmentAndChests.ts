@@ -197,7 +197,7 @@ export const CHEST_LOCATIONS: readonly ChestLocation[] = [
     mysticKeyCount: 0,
     notableLoot: ['Ribbon (#3 of 3)', 'White Robe (casts Invisira)', 'Black Robe (casts Blizzara)', 'Razer (casts Scourge)', 'Healing Helm (#2)', "Sasuke's Blade", 'Protect Ring ×2', 'Protect Cloak'],
     walkthroughStepId: 'step-16-mirage-flying-fortress',
-    notes: '1F (10) + 2F (9) + 3F (14) = 33 counted chests. Adamantite on 2F is a separate Key Item pickup (explaining why PR totals 249, not 250).',
+    notes: '1F (10) + 2F (9) + 3F (14) = 33 counted chests. Adamantite on 2F is a separate Key Item pickup (which is why Pixel Remaster totals 249 chests, not 250).',
     recovery: 'revisitable-dungeon',
   },
 ];
@@ -216,7 +216,7 @@ export const SPELL_CASTING_GEAR: readonly SpellCastingGear[] = [
     spellEffect: 'Restores 12–24 HP (+ INT scaling) to entire party',
     eligibleClasses: 'White Mage/Wizard, Ninja',
     location: 'Citadel of Trials 3F',
-    tip: 'Free party Heal every turn from Battle → Item without equipping; scales with caster INT in PR.',
+    tip: 'Free party Heal every turn from Battle → Item without equipping; scales with caster INT in Pixel Remaster.',
   },
   {
     id: 'gear-gauntlets',
@@ -227,7 +227,7 @@ export const SPELL_CASTING_GEAR: readonly SpellCastingGear[] = [
     spellEffect: 'Lightning damage 30–120 (+ INT scaling)',
     eligibleClasses: 'Knight, Ninja, Red Wizard',
     location: 'Citadel of Trials 3F',
-    tip: 'Classic "Zeus Gauntlets" in PR naming. Lets any party member blast Sunken Shrine aquatic packs for free.',
+    tip: 'Classic "Zeus Gauntlets" in Pixel Remaster naming. Lets any party member blast Sunken Shrine aquatic packs for free.',
   },
   {
     id: 'gear-defender',
@@ -494,8 +494,8 @@ export const JOB_CLASSES: readonly JobClassEntry[] = [
     starterName: 'Monk',
     promotedName: 'Master',
     role: 'Unarmed Boss Shredder (Zero-Gil Scaling)',
-    strengths: 'Cheapest class to gear; go bare-handed from Lv.10+ for 2× hit count, Level% crit, and Stamina-scaled ATK—plus PR evaluates empty armor slots independently so Ribbon & Protect Ring can stay equipped.',
-    weaknesses: 'Squishy before ~Lv.10 and learns zero magic; lower Magic Defense until promoted (PR fixes NES bug so Master gains higher M.Def/level—promote early!).',
+    strengths: 'Cheapest class to gear; go bare-handed from Lv.10+ for 2× hit count, Level% crit, and Stamina-scaled ATK — plus Pixel Remaster checks empty armor slots separately, so Ribbon and Protect Ring can stay equipped.',
+    weaknesses: 'Fragile before ~Lv.10 and learns zero magic; lower Magic Defense until promoted (Pixel Remaster fixes the old NES bug so Master gains higher Magic Defense per level — promote early!).',
     magicAccess: 'None (relies on Battle → Item spell-casting gear for utility).',
     endgameGear: 'Bare-handed (Master single-hit ATK passes Iron Nunchaku ~Lv.15 & Masamune ~Lv.85), Diamond Armlet (or empty Body at STA 70+), Ribbon, Protect Ring.',
     initialStats: { hp: 33, str: 12, agi: 5, int: 1, sta: 10, lck: 5 },
@@ -904,9 +904,9 @@ export const MONK_UNARMED_FORMULAS: readonly MonkFormulaEntry[] = [
     id: 'monk-mdef-promo',
     metric: 'Magic Defense Growth (Promotion)',
     monkFormula: 'Base growth (+1 / level)',
-    masterFormula: 'Doubled growth (+2 / level in PR)',
+    masterFormula: 'Doubled growth (+2 / level in Pixel Remaster)',
     tacticalNote:
-      'PR fixes the classic NES bug where Master received worse Magic Defense growth than Monk—promote Monk immediately upon earning Rat’s Tail.',
+      'Pixel Remaster fixes the classic NES bug where Master received worse Magic Defense growth than Monk — promote Monk as soon as you earn the Rat’s Tail.',
   },
 ];
 
@@ -925,7 +925,7 @@ export const PR_CORE_MECHANICS: readonly PrMechanicEntry[] = [
     category: 'Magic',
     prBehavior:
       'Temper (+14 ATK to 1 ally), Saber (+16 ATK / +10 ACC self via Giant’s Gloves or Black Lv.7), Focus (-10 EVA single), and Focara (-10 EVA AoE) all function accurately and stack.',
-    comparisonNote: 'All four spells were bugged / non-functional on NES; stacking Haste + Temper + Giant’s Gloves is the premier PR boss strategy.',
+    comparisonNote: 'All four spells were bugged or non-functional on NES; stacking Haste + Temper + Giant’s Gloves is the strongest Pixel Remaster boss strategy.',
   },
   {
     id: 'pr-mech-fear-noop',
@@ -933,7 +933,7 @@ export const PR_CORE_MECHANICS: readonly PrMechanicEntry[] = [
     category: 'Magic',
     prBehavior:
       'Enemy Morale does not exist in Pixel Remaster, so White Lv.4 Fear is a permanent no-op.',
-    comparisonNote: 'Always skip Fear in Elfheim in favor of Poisona, NulFrost, and Vox (3-of-4 Vancian slot rule).',
+    comparisonNote: 'Always skip Fear in Elfheim in favor of Poisona, NulFrost, and Vox (since each caster can only hold 3 of 4 spells per tier).',
   },
   {
     id: 'pr-mech-dispel-boss',
@@ -973,14 +973,14 @@ export const PR_CORE_MECHANICS: readonly PrMechanicEntry[] = [
     category: 'Exploration & Shops',
     prBehavior:
       'The classic NE-of-Pravoka high-tier grinding tile was removed. All 6 town Item Shops share identical 12-item stock; Melmond & Lufenia have none; Desert Caravan adds 4 Battle Tonics after buying Bottled Faerie.',
-    comparisonNote: 'Use PR’s built-in 0x–4x EXP/Gil Boosts and Auto-Battle instead (never disables trophies/achievements).',
+    comparisonNote: 'Use Pixel Remaster’s built-in 0x–4x EXP/Gil Boosts and Auto-Battle instead (never disables trophies or achievements).',
   },
   {
     id: 'pr-mech-vancian-promo',
-    title: 'Vancian 8-Tier Charges & Knight/Ninja Promotion Cutoff',
+    title: '8-Tier Spell Charges & Knight/Ninja Promotion Cutoff',
     category: 'Progression',
     prBehavior:
-      'PR restores 8 independent charge pools (3 learned spells max per tier, forgettable anytime). White/Black Wizards cap at 9/tier; Red Wizard caps at 9 (Lv.1–5) & 8 (Lv.6–7); Knight (Lv.1–3) & Ninja (Lv.1–4) cap at 4/tier gained only on even level-ups earned AFTER promotion.',
+      'Pixel Remaster restores 8 separate spell-charge pools (up to 3 learned spells per tier, forgettable anytime). White/Black Wizards cap at 9 per tier; Red Wizard caps at 9 (Lv.1–5) and 8 (Lv.6–7); Knight (Lv.1–3) and Ninja (Lv.1–4) cap at 4 per tier, gained only on even level-ups earned AFTER promotion.',
     comparisonNote: 'Promote by Lv.42 to guarantee full 4-charge pools by Lv.50 (Seasoned Hero) — waiting until Lv.99 locks Knight/Ninja at 0 MP.',
   },
   {

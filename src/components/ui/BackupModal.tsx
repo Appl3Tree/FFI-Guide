@@ -62,7 +62,7 @@ export function BackupModal({
     } catch (err) {
       setFeedback({
         kind: 'err',
-        text: err instanceof Error ? err.message : 'Unable to export backup JSON.',
+        text: err instanceof Error ? err.message : 'Unable to create backup file.',
       });
     }
   }
@@ -70,9 +70,9 @@ export function BackupModal({
   async function handleCopy() {
     try {
       await navigator.clipboard.writeText(exportBackupJson(state));
-      setFeedback({ kind: 'ok', text: 'Backup JSON copied to clipboard.' });
+      setFeedback({ kind: 'ok', text: 'Backup data copied to clipboard.' });
     } catch {
-      setFeedback({ kind: 'err', text: 'Clipboard unavailable in this browser context. Use Download Backup instead.' });
+      setFeedback({ kind: 'err', text: 'Clipboard is unavailable here. Use Save Backup File instead.' });
     }
   }
 
@@ -145,22 +145,22 @@ export function BackupModal({
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={handleDownload} className="ff-btn ff-btn-primary">
                 <Download className="h-4 w-4" aria-hidden="true" />
-                <span>Download JSON Backup</span>
+                <span>Save Backup File</span>
               </button>
               <button type="button" onClick={handleCopy} className="ff-btn">
                 <Copy className="h-4 w-4" aria-hidden="true" />
-                <span>Copy JSON</span>
+                <span>Copy Backup</span>
               </button>
             </div>
           </section>
 
           {/* Import */}
           <section className="space-y-2 border-t ff-divider pt-4">
-            <h3 className="font-display text-sm font-bold text-ink">Restore Backup</h3>
+            <h3 className="font-display text-sm font-bold text-ink">Load Backup</h3>
             <div className="flex flex-wrap items-center gap-2">
               <label className="ff-btn cursor-pointer">
                 <FileUp className="h-4 w-4" aria-hidden="true" />
-                <span>Choose JSON File</span>
+                <span>Load Backup File</span>
                 <input
                   type="file"
                   accept="application/json,.json"
@@ -173,9 +173,9 @@ export function BackupModal({
               rows={3}
               value={importText}
               onChange={(e) => setImportText(e.target.value)}
-              placeholder="Or paste exported backup JSON here..."
+              placeholder="Or paste saved backup text here..."
               className="ff-input font-mono text-xs"
-              aria-label="Paste backup JSON"
+              aria-label="Paste saved backup text"
             />
             <button
               type="button"
@@ -183,7 +183,7 @@ export function BackupModal({
               onClick={() => applyBackup(importText)}
               className="ff-btn ff-btn-navy"
             >
-              Restore Pasted JSON
+              Restore Pasted Backup
             </button>
           </section>
 

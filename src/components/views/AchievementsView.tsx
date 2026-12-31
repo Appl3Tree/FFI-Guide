@@ -285,7 +285,7 @@ export function AchievementsView({
                 <RecoveryBadge status="gba-psp-bonus" compact />
               </div>
               <p className="font-mono text-[11px] font-semibold text-gold">
-                {delta.editions} · PR: {delta.pixelRemasterStatus}
+                {delta.editions} · Pixel Remaster: {delta.pixelRemasterStatus}
               </p>
               <p className="text-xs leading-relaxed text-ink-secondary">{delta.details}</p>
               {delta.comparisonTable && delta.comparisonTable.length > 0 && (

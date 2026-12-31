@@ -36,10 +36,10 @@ const REFERENCE_TABS: readonly {
   label: string;
   icon: typeof Sparkles;
 }[] = [
-  { id: 'spells', label: 'Per-Class Spell Access', icon: Sparkles },
-  { id: 'equipment', label: 'Equipment Matrix', icon: Swords },
-  { id: 'monk', label: 'Monk/Master Unarmed Formulas', icon: Dumbbell },
-  { id: 'mechanics', label: 'PR Core Mechanics & Fixes', icon: Cpu },
+  { id: 'spells', label: 'Spells by class', icon: Sparkles },
+  { id: 'equipment', label: 'Gear by class', icon: Swords },
+  { id: 'monk', label: 'Fighting without a weapon', icon: Dumbbell },
+  { id: 'mechanics', label: 'How Pixel Remaster works', icon: Cpu },
 ];
 
 const TIER_BADGES: Record<PartyPreset['tier'], string> = {
@@ -236,9 +236,7 @@ export function PartyAndJobsView({
               Party Formation &amp; Class Change
             </h1>
             <p className="text-xs text-blue-100 sm:text-sm">
-              {spoilerSafe
-                ? 'All 6 Starter Jobs, Class Change promotions, slot aggro math, and 4 verified party blueprints.'
-                : 'All 6 Starter Jobs, Bahamut promotions, slot aggro math, and 4 verified party blueprints.'}
+              Compare all six starting classes, see what they become, and try one of four party setups. The front spots are attacked more often.
             </p>
           </div>
           {classChangeStep && (
@@ -248,7 +246,7 @@ export function PartyAndJobsView({
               className="ff-btn ff-btn-primary text-xs"
             >
               <Award className="h-4 w-4" aria-hidden="true" />
-              <span>Jump to Class Change Step</span>
+              <span>How to change classes</span>
             </button>
           )}
         </div>
@@ -309,7 +307,7 @@ export function PartyAndJobsView({
       {/* Bespoke SVG Class Promotion Schematic */}
       <section
         className="ff-window p-4 sm:p-5"
-        aria-label={spoilerSafe ? 'Class Change Promotion Schematic' : 'Bahamut Class Change Promotion Schematic'}
+        aria-label="Class change chart"
       >
         <ClassPromotionSchematic
           jobs={JOB_CLASSES}
@@ -371,7 +369,7 @@ export function PartyAndJobsView({
         </div>
       </section>
 
-      {/* All 6 Class Dossiers */}
+      {/* All 6 Class Guides */}
       <section className="ff-window overflow-hidden">
         <div className="ff-window-header flex items-center gap-2 px-5 py-3">
           <Swords className="h-4 w-4 text-amber-300" aria-hidden="true" />
@@ -479,23 +477,23 @@ export function PartyAndJobsView({
       <section
         id="class-reference-matrix"
         className="ff-window overflow-hidden scroll-mt-24"
-        aria-label="Class Reference Matrix"
+        aria-label="Class reference"
       >
         <div className="ff-window-header flex flex-wrap items-center justify-between gap-3 px-5 py-4">
           <div className="space-y-1">
             <h2 className="flex items-center gap-2 font-display text-base font-bold text-white sm:text-lg">
               <BookOpen className="h-4 w-4 text-amber-300" aria-hidden="true" />
-              <span>Pixel Remaster Class Reference Matrix</span>
+              <span>Classes in Pixel Remaster</span>
             </h2>
             <p className="text-xs text-blue-100">
-              Exact per-class spell limits, 12-class equipment eligibility, Monk/Master unarmed &amp; per-slot DEF formulas, and verified PR system fixes.
+              See which spells and gear each of the 12 classes can use. Find out how much damage Monks and Masters deal without a weapon and how their defense is worked out.
             </p>
           </div>
 
           <div
             className="flex flex-wrap items-center gap-1.5"
             role="tablist"
-            aria-label="Class Reference Matrix tabs"
+            aria-label="Class reference tabs"
           >
             {REFERENCE_TABS.map((tab, idx) => {
               const Icon = tab.icon;
@@ -536,7 +534,7 @@ export function PartyAndJobsView({
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-display text-sm font-bold text-ink">
-                  Vancian MP Charge Caps (Lv.1–8) &amp; Promotion Timing
+                  Spell Charge Caps (Lv.1–8) &amp; Promotion Timing
                 </h3>
                 <span className="font-mono text-[11px] text-ink-muted">
                   3 of 4 spells learned per tier · forgettable anytime
@@ -856,7 +854,7 @@ export function PartyAndJobsView({
                     <th scope="col" className="px-3 py-2 font-bold">Metric / Slot</th>
                     <th scope="col" className="px-3 py-2 font-bold">Monk Formula</th>
                     <th scope="col" className="px-3 py-2 font-bold">Master Formula</th>
-                    <th scope="col" className="px-3 py-2 font-bold">PR Practical Guidance</th>
+                    <th scope="col" className="px-3 py-2 font-bold">Practical Guidance</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y ff-divider">
@@ -884,7 +882,7 @@ export function PartyAndJobsView({
                 Computed Minimum-Growth Unarmed &amp; Empty-Slot Checkpoints
               </h3>
               <p className="text-xs text-ink-muted">
-                Using guaranteed minimum PR level-up stats (actual runs with random bonus growths often reach higher STA/STR earlier).
+                Using guaranteed minimum Pixel Remaster level-up stats (actual runs with random bonus growths often reach higher STA/STR earlier).
               </p>
               <div className="w-full overflow-x-auto rounded-md border ff-divider">
                 <table className="w-full min-w-[600px] border-collapse text-left text-xs">
@@ -932,7 +930,7 @@ export function PartyAndJobsView({
           </div>
         )}
 
-        {/* Tab 4: PR Core Mechanics & Fixes */}
+        {/* Tab 4: Pixel Remaster Mechanics & Fixes */}
         {matrixTab === 'mechanics' && (
           <div
             id="party-matrix-panel-mechanics"
@@ -949,7 +947,7 @@ export function PartyAndJobsView({
                   </span>
                 </div>
                 <p className="text-xs leading-relaxed text-ink-secondary">
-                  <strong className="text-ink">PR Rule:</strong> {mech.prBehavior}
+                  <strong className="text-ink">Pixel Remaster Rule:</strong> {mech.prBehavior}
                 </p>
                 <p className="text-xs leading-relaxed text-ink-muted">
                   <strong className="text-ink-secondary">Takeaway:</strong> {mech.comparisonNote}

@@ -107,7 +107,7 @@ export function WorldRouteSchematic({
         viewBox="0 0 980 456"
         className="w-full min-w-[700px] h-auto select-none"
         role="img"
-        aria-label="Verified Final Fantasy I Progression Schematic showing all 18 chronological stops and four crystal milestones"
+        aria-label="Final Fantasy I walkthrough: 18 stops in order, including the four crystals"
         xmlns="http://www.w3.org/2000/svg"
       >
         <defs>
@@ -146,13 +146,13 @@ export function WorldRouteSchematic({
 
         {/* Header */}
         <text x="28" y="40" fontSize="16" className="svg-title">
-          VERIFIED FF I PROGRESSION SCHEMATIC
+          WALKTHROUGH ROUTE
         </text>
         <text x="28" y="60" fontSize="11.5" className="svg-subtitle">
           18 Chronological Stops · 249 Pixel Remaster Chests · Select any stop to jump straight to its walkthrough details
         </text>
         <text x="952" y="40" fontSize="11" textAnchor="end" className="svg-mono">
-          SCHEMATIC ROUTE · NOT A GEOGRAPHIC MAP
+          STOPS IN ORDER · NOT AN IN-GAME MAP
         </text>
         <line x1="28" y1="74" x2="952" y2="74" strokeWidth="1" className="svg-gold-stroke" opacity="0.65" />
 

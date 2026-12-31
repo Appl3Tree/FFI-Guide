@@ -31,7 +31,7 @@ export const PLAYSTYLE_META: Record<
   '100%': {
     label: 'True 100% Completion',
     shortLabel: 'True 100%',
-    description: 'Everything in Platinum plus all 12 spell-casting equipment pieces and all 48 optimal 3-of-4 Vancian spells across White & Black Magic Lv.1–8.',
+    description: 'Everything in Platinum plus all 12 spell-casting equipment pieces and all 48 recommended 3-of-4 spells across White & Black Magic Lv.1–8.',
   },
 };
 

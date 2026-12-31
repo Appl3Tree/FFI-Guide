@@ -26,9 +26,9 @@ interface AuthSyncModalProps {
 }
 
 const STATUS_LABELS: Record<SyncStatus, string> = {
-  'local-only': 'Local Browser Storage Only',
-  'signed-out': 'Signed Out (Local Storage Active)',
-  syncing: 'Syncing with Cloud...',
+  'local-only': 'Saved on This Device Only',
+  'signed-out': 'Signed Out (Saved on This Device)',
+  syncing: 'Syncing with Cloud Account...',
   synced: 'Synced Across Devices',
   conflict: 'Sync Conflict Needs Resolution',
   error: 'Sync Error',
@@ -190,9 +190,9 @@ export function AuthSyncModal({
 
           {!firebaseEnabled ? (
             <div className="ff-panel-muted space-y-2 p-4 text-sm text-ink-secondary">
-              <p className="font-semibold text-ink">Local Browser Save Active</p>
+              <p className="font-semibold text-ink">Saved on This Device</p>
               <p className="text-xs leading-relaxed">
-                Every checklist item, preference, and personal note is saved automatically on this device. You can also move progress between devices anytime using the Backup &amp; Export window.
+                Every checklist item, preference, and personal note is saved automatically on this device. You can also move progress between devices anytime using the Backup window.
               </p>
             </div>
           ) : user ? (

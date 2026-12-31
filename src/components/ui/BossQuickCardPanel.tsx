@@ -95,7 +95,7 @@ export function BossQuickCardPanel({
                 <thead>
                   <tr className="border-b ff-divider font-mono text-ink-muted">
                     <th scope="col" className="pb-1 pr-2 font-semibold">Action</th>
-                    <th scope="col" className="pb-1 pr-2 font-semibold">PR Roll</th>
+                    <th scope="col" className="pb-1 pr-2 font-semibold">Chance</th>
                     <th scope="col" className="pb-1 font-semibold">Notes</th>
                   </tr>
                 </thead>

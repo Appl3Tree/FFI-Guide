@@ -106,8 +106,8 @@ export function ClassPromotionSchematic({
         role="img"
         aria-label={
           spoilerSafe
-            ? 'Final Fantasy I Class Change Promotion Schematic from all six starter jobs to their promoted endgame classes'
-            : 'Final Fantasy I Class Change Promotion Schematic from all six starter jobs to their Bahamut promoted classes'
+            ? 'What the six starting classes can become'
+            : 'The six class changes Bahamut grants'
         }
         xmlns="http://www.w3.org/2000/svg"
       >
