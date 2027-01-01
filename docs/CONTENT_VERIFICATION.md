@@ -250,5 +250,24 @@ Per `FACT_CHECK_PROTOCOL.md §1A`, every single one of the **18 chronological st
 
 Every verified stat, chest count, shop price, spell effect, drop rate, and boss AI roll in `src/data/*` is backed by ≥2 independent Pixel Remaster sources (with Matoya’s Broom shortcut and `#118 Warmech` Bestiary/`Nuke` corroborated directly via Pixel Remaster gameplay video frames). Remaining scope boundaries:
 
-- **GBA/PSP/iOS Legacy Bonus Dungeons (Intentionally Out of PR Walkthrough Scope):** Soul of Chaos (Earthgift Shrine, Hellfire Chasm, Lifespring Grotto, Whisperwind Cove) and PSP/iOS Labyrinth of Time (Chronodia) are absent from Pixel Remaster and are intentionally summarized in `EDITION_DELTAS` rather than routed in Steps 1–18.
+- **GBA/PSP/iOS Legacy Bonus Dungeons (Fenced Dedicated Guide — Out of PR 296 Scope):** Soul of Chaos (Earthgift Shrine, Hellfire Chasm, Lifespring Grotto, Whisperwind Cove) and PSP / delisted iOS / WP / JP 3DS Labyrinth of Time (Chronodia) remain strictly excluded from Pixel Remaster Steps 1–18 and the 296 True 100% progress IDs, and are now covered in full inside the dedicated, lazy-loaded `GBA / PSP Bonus` section (`src/data/legacyBonusDungeons.ts` + `src/components/views/LegacyBonusView.tsx`).
 - **Keyboard-Only Custom Bindings for Matoya’s Secret Map:** Controller (`Cancel + L2/LT/ZL`) and mobile (`press and hold minimap`) inputs are verified; custom keyboard bindings follow whichever keys the player maps to Cancel + L2/Left Trigger.
+
+---
+
+## T3-01 GameFAQs Deepening Pass — Fenced Legacy Edition Bonus Dungeons (GBA Soul of Chaos & PSP Labyrinth of Time)
+
+- **Live GameFAQs Index Counts Recorded:**
+  - GBA *Final Fantasy I & II: Dawn of Souls* (`https://gamefaqs.gamespot.com/gba/920240-final-fantasy-i-and-ii-dawn-of-souls/faqs`): **337** total guides listed (including GBA-specific and merged FF1/FF2 guides).
+  - PSP *Final Fantasy: 20th Anniversary Edition* (`https://gamefaqs.gamespot.com/psp/937909-final-fantasy/faqs`): **212** total guides listed.
+- **Primary Authoritative Sources Cross-Checked (≥2 Independent Sources per Claim):**
+  - `Terence` — *Soul of Chaos Guide* (`#33854`, v1.0, `https://gamefaqs.gamespot.com/psp/937909-final-fantasy/faqs/33854`) & *Equipment FAQ* (`#33707`)
+  - `transience` — *Soul of Chaos Boss FAQ* (`#33809`, v1.0, `https://gamefaqs.gamespot.com/psp/937909-final-fantasy/faqs/33809`)
+  - `Necrolesian` — *Labyrinth of Time Guide* (`#61397`, v1.1, `https://gamefaqs.gamespot.com/psp/937909-final-fantasy/faqs/61397`)
+  - `KaonNemesis` — *Labyrinth of Time Guide* (`#49563`), `KurasuSoratobu` — *Bestiary FAQ* (`#46981`), `Flamefury` 2025 PSP ROM floor-routing table research (`#81076002`), Final Fantasy Wiki (`Soul of Chaos`, `Labyrinth of Time`, `Chronodia` `#196`–`#203`, `Final Fantasy version differences`), StrategyWiki (`Soul of Chaos` / `Hellfire Chasm`), and Japanese reference guides (`cour89.com`, `gameclue.jp`, `ffmaster.jp`, `opatil.com`).
+- **Key Multi-Source Corrections & Edition Discrepancies Resolved:**
+  - **2012 Delisted Android Port Correction:** Cross-verified via FF Wiki and `cour89.com` that the delisted 2012 Android port omitted **both** *Soul of Chaos* and *Labyrinth of Time* (unlike PSP, delisted iOS, Windows Phone, and JP 3DS).
+  - **StrategyWiki Stub Error Rejected:** Confirmed across `Necrolesian` (#61397), `KaonNemesis` (#49563), FF Wiki, and `cour89.com` that `Exit`, `Teleport`, and `Emergency Exit` are **disabled** inside *Labyrinth of Time*.
+  - **Item vs. Recovery/Attack Item Sacrifice Distinction:** Verified that sacrificing the full `Item` command (or having `Item` locked by Chronodia's `Seal`) disables the entire Battle `Item` menu including spell-casting gear; only `Magic`, `Recovery items`, or `Attack items` leaves spell-casting gear usable.
+  - **Complete Verified Coverage (`src/data/legacyBonusDungeons.ts`):** All **4** *Soul of Chaos* shrines (`5 + 10 + 20 + 40 = 75` floors), all **16** guest bosses (`#129`–`#145`, including 2-form Scarmiglione), all **4** one-time boss-floor chests (`Megalixir`, `4th Ribbon`, `Hero's Shield`, `Ultima Weapon`), the **Angel's Ring** B33 Chest 10 unobtainable floor-table bug, all **14** *Labyrinth of Time* Light of Time sacrifices, all **30** puzzle rooms across **6** floor types (including all **13** one-time chests in `#4`/`#16`/`#17`/`#24`, `#11 Trial by Fire` unsolvable starting board, `#25 Slay or Be Slain` flee trap, and `#26 Labyrinth of Trials` active encounters), all **8** *Chronodia* variants (`#196`–`#203`, both shortest `Flamefury` and classic routes, with transparent `#199/#201` Japanese-site drop-swap and `Master Shield` resistance caveats), and **40** standout exclusive gear entries.
+  - **Pixel Remaster Save & Progress Isolation:** `getPlaystyleIds('100%') === 296`, `ALL_PROGRESS_IDS === 312`, `storage.ts`, `syncEngine.ts`, and `firestore.rules` remain 100% untouched; optional local-only bonus boss checks live exclusively in `ff1-guide-legacy-bonus-v1`.

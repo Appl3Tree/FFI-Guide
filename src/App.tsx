@@ -3,6 +3,7 @@ import {
   ArrowLeft,
   BookOpen,
   CheckCircle2,
+  Clock,
   Cloud,
   CloudOff,
   Compass,
@@ -66,6 +67,9 @@ const BestiaryView = lazy(() =>
 );
 const AchievementsView = lazy(() =>
   import('./components/views/AchievementsView').then((m) => ({ default: m.AchievementsView })),
+);
+const LegacyBonusView = lazy(() =>
+  import('./components/views/LegacyBonusView').then((m) => ({ default: m.LegacyBonusView })),
 );
 
 const ALL_GUIDES_URL = 'https://appl3tree.github.io/FF-Guides/';
@@ -217,6 +221,7 @@ export default function App() {
       { id: 'party', label: 'Party & Jobs', badge: '6 Jobs' },
       { id: 'bestiary', label: 'Bestiary', badge: `${bestiaryDone}/${BESTIARY.length}` },
       { id: 'achievements', label: 'Trophies & Editions', badge: `${trophiesDone}/${ACHIEVEMENTS.length}` },
+      { id: 'legacy-bonus', label: 'GBA / PSP Bonus', badge: 'Legacy' },
     ];
   }, [orderedSteps, state.checked, playstyleSummary.percent]);
 
@@ -254,6 +259,8 @@ export default function App() {
         return <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />;
       case 'achievements':
         return <Trophy className="h-4 w-4 shrink-0" aria-hidden="true" />;
+      case 'legacy-bonus':
+        return <Clock className="h-4 w-4 shrink-0" aria-hidden="true" />;
     }
   }
 
@@ -365,6 +372,7 @@ export default function App() {
     party: 'Party & Jobs',
     bestiary: 'Bestiary',
     achievements: 'Achievements & Editions',
+    'legacy-bonus': 'GBA & PSP Bonus Dungeons',
   };
 
   return (
@@ -645,6 +653,15 @@ export default function App() {
                 onToggleChecked={toggleChecked}
                 onChangePlatform={(nextPlatform) => updatePreferences({ platform: nextPlatform })}
                 onJumpToStep={(stepId) => navigateTo('walkthrough', stepId)}
+                onOpenLegacyBonus={(targetId) => navigateTo('legacy-bonus', targetId)}
+              />
+            )}
+
+            {activeView === 'legacy-bonus' && (
+              <LegacyBonusView
+                spoilerSafe={spoilerSafe}
+                highlightId={highlightTarget?.id ?? null}
+                highlightNonce={highlightTarget?.nonce ?? 0}
               />
             )}
             </Suspense>

@@ -19,3 +19,20 @@ Verified against `vite preview` across **Midnight Cornelia (Dark)** and **Cornel
   2. `WorldRouteSchematic`: Explicitly labeled schematic route across all 18 stops summing to `249/249` chests, curated ≤16-char node titles, >110px legend clearance, live `DONE` state on checked stops.
   3. `ClassPromotionSchematic`: Clean 6-row Starter → Promoted tree (`Warrior → Knight` through `Black Mage → Black Wizard`) with promotion gains and click-to-inspect wiring.
 - **Interactive Flows Verified:** Navigation across all 7 views, Playstyle Mode switching & reload persistence (`ff-guides:companion:ff1`), Walkthrough checkbox persistence (`ff1Guide.state.v2:guest`), Focus Mode + Wake Lock, clickable `Dropped By #012 Garland` → `Bestiary` jump, `Ctrl+K` Command Palette (`Warmech`) + `Escape` focus restore, Backup/Export & Auth/Sync modals + `Escape` close, and live Hub telemetry emission.
+
+---
+
+## 3. T3-01 Fenced Legacy Edition Bonus Dungeons Verification (Post-Final-Edit)
+- **Automated Checks (All Green):**
+  - `npm run typecheck` (`tsc -b`): **PASS** (`0` errors)
+  - `npm run lint` (`eslint .`): **PASS** (`0` errors, `0` warnings)
+  - `npm test` (`vitest run`): **PASS** — **4 test files, 37/37 tests passed** (including 10 new tests in `tests/legacyBonusDungeons.test.ts` covering data integrity, 296/312 PR isolation, spoiler safety, plain 13+ voice, and `legacyBonusStorage` security/resilience)
+  - `npm run audit:data`: **PASS** — `312` total / `296` True 100% untouched Pixel Remaster IDs, `ALLOWED_LEGACY_BOSS_IDS === ALL_LEGACY_BOSS_IDS` (`24`), `4` Soul of Chaos shrines (`75` floors, `16` bosses), `30` Labyrinth trials, `8` Chronodia variants, `40` legacy gear items, `0` ID collisions
+  - `npm run audit:missables`: **PASS** (`8` gates verified)
+  - `npm run audit:search`: **PASS** (`504` indexed entries across `7` categories, `0` spoiler leaks including dynamically harvested legacy spoiler fields)
+  - `npm run build` + `postbuild`: **PASS** (`dist/404.html` verified; `legacy-bonus-dungeons` `18.95 kB` gz & `LegacyBonusView` `7.42 kB` gz cleanly isolated)
+  - `node ff-guides-orchestration/scripts/audit-player-voice.mjs FFI-Guide --check`: **PASS** (`0 copy candidates`)
+- **Real Headless Chromium 4-Viewport QA (`1440×900`, `1024×768`, `768×1024`, `390×844` @ `http://127.0.0.1:4192/FFI-Guide/`):**
+  - **Cold-Load Bundle Isolation:** Confirmed `0` requests for `legacy-bonus-dungeons-*.js` or `LegacyBonusView-*.js` on initial Hub load.
+  - **19/19 Viewport & Sub-Tab Sweeps:** `overflow: 0`, `leaks: []`, `danglingAriaControls: []` (including 0-match trial filter state), **0 console errors · 0 page errors · 0 failed requests**.
+  - **Interactive Verification:** AchievementsView → Labyrinth of Time deep-link (`block: 'start'`), Command Palette lazy search (`Slay or Be Slain` → auto-expanded `#lot-trial-25`), inline `SpoilerText` reveal → global Spoiler-Safe OFF → ON re-hide round-trip (`true`), local-only legacy boss tracker reload persistence (`2 / 24 Bosses`) with Pixel Remaster save untouched (`0/296 (0%)`), and visual screenshots verified in Dark & Light modes across `1440×900` & `390×844`.

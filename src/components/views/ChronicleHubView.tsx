@@ -203,6 +203,7 @@ export function ChronicleHubView({
                 <p className="text-xs text-blue-100">
                   <strong>Next Stop:</strong> Step #{String(currentStep.order).padStart(2, '0')} —{' '}
                   <SpoilerText
+                    key={currentStep.id}
                     safeText={currentStep.title}
                     spoilerText={currentStep.spoilerTitle}
                     spoilerSafe={spoilerSafe}
@@ -463,6 +464,46 @@ export function ChronicleHubView({
                 <span>Keep Encounters ON while finishing 128 Bestiary &amp; 500 Kills</span>
               </span>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Clearly Fenced Optional GBA / PSP Legacy Bonus Dungeons Entry */}
+      <section
+        className={`ff-window p-5 ${
+          platform === 'gba-psp' ? 'border-purple-600/60 dark:border-purple-400/60' : ''
+        }`}
+        aria-label="Optional GBA and PSP legacy bonus dungeons"
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-gold">
+              Optional Legacy Editions · Not in Pixel Remaster
+            </p>
+            <h2 className="font-display text-base font-bold text-ink">
+              Playing GBA Dawn of Souls or PSP 20th Anniversary?
+            </h2>
+            <p className="max-w-2xl text-xs leading-relaxed text-ink-secondary">
+              Open the fenced Legacy Bonus guide for all 4 <strong>Soul of Chaos</strong> shrines (16 guest bosses, floor layouts &amp; exclusive gear) and the PSP / delisted iOS <strong>Labyrinth of Time</strong> (30 puzzle rooms, Blue/Red seal routes &amp; all 8 <strong>Chronodia</strong> forms). Kept completely separate from your 296 Pixel Remaster save.
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => onNavigate('legacy-bonus', 'soul-of-chaos')}
+              className="ff-btn ff-btn-navy px-3 py-2 text-xs"
+            >
+              <span>Soul of Chaos (4)</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('legacy-bonus', 'labyrinth-of-time')}
+              className="ff-btn px-3 py-2 text-xs"
+            >
+              <span>Labyrinth of Time</span>
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </section>

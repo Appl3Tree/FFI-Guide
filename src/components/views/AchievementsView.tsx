@@ -13,6 +13,7 @@ interface AchievementsViewProps {
   onToggleChecked: (id: string, value?: boolean) => void;
   onChangePlatform: (platform: GuidePlatform) => void;
   onJumpToStep: (stepId: string) => void;
+  onOpenLegacyBonus?: (targetId?: string) => void;
 }
 
 type StorefrontMode = 'ps-steam' | 'xbox';
@@ -40,6 +41,7 @@ export function AchievementsView({
   onToggleChecked,
   onChangePlatform,
   onJumpToStep,
+  onOpenLegacyBonus,
 }: AchievementsViewProps) {
   const [storefront, setStorefront] = useState<StorefrontMode>('ps-steam');
   const [category, setCategory] = useState<'all' | AchievementEntry['category']>('all');
@@ -288,6 +290,29 @@ export function AchievementsView({
                 {delta.editions} · Pixel Remaster: {delta.pixelRemasterStatus}
               </p>
               <p className="text-xs leading-relaxed text-ink-secondary">{delta.details}</p>
+              {onOpenLegacyBonus &&
+                (delta.id === 'delta-soul-of-chaos' || delta.id === 'delta-labyrinth-of-time') && (
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenLegacyBonus(
+                          delta.id === 'delta-soul-of-chaos'
+                            ? 'soul-of-chaos'
+                            : 'labyrinth-of-time',
+                        )
+                      }
+                      className="ff-btn ff-btn-navy px-3 py-1.5 text-xs"
+                    >
+                      <span>
+                        {delta.id === 'delta-soul-of-chaos'
+                          ? 'Open Full Soul of Chaos Guide (4 Dungeons)'
+                          : 'Open Full Labyrinth of Time & Chronodia Guide'}
+                      </span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                )}
               {delta.comparisonTable && delta.comparisonTable.length > 0 && (
                 <div className="w-full overflow-x-auto rounded border ff-divider pt-0.5">
                   <table className="w-full min-w-[360px] border-collapse text-left text-[11px]">

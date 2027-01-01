@@ -248,16 +248,16 @@ export const EDITION_DELTAS: readonly EditionDeltaEntry[] = [
   {
     id: 'delta-soul-of-chaos',
     title: 'Soul of Chaos Bonus Dungeons (4 Dungeons)',
-    editions: 'GBA Dawn of Souls & PSP 20th Anniversary',
-    pixelRemasterStatus: 'Omitted from Pixel Remaster (128 Bestiary Entries)',
-    details: 'GBA & PSP add four multi-floor dungeons unlocking after each Fiend: Earthgift Shrine (5F, FF III bosses), Hellfire Chasm (10F, FF IV Archfiends), Lifespring Grotto (20F, FF V Gilgamesh/Atomos/Omega/Shinryu), and Whisperwind Cove (40F, FF VI bosses + Ultima Weapon & Lightbringer), expanding Bestiary to 195.',
+    editions: 'GBA Dawn of Souls, PSP 20th Anniversary, Delisted iOS / WP & JP 3DS',
+    pixelRemasterStatus: 'Omitted from Pixel Remaster & Old 2012 Android (128 Bestiary Entries)',
+    details: 'GBA, PSP, delisted iOS/Windows Phone, and Japan 3DS add four optional multi-floor shrines unlocking after each Fiend: Earthgift Shrine (5F, FF III bosses), Hellfire Chasm (10F, FF IV Archfiends + 4th Ribbon), Lifespring Grotto (20F, FF V Gilgamesh/Atomos/Omega/Shinryu + Hero’s Shield), and Whisperwind Cove (40F, FF VI bosses + Ultima Weapon & Lightbringer), expanding the Bestiary to 195. Omitted from Pixel Remaster and the old 2012 Android port.',
   },
   {
     id: 'delta-labyrinth-of-time',
     title: 'Labyrinth of Time & Chronodia Superboss',
-    editions: 'PSP 20th Anniversary Exclusive',
-    pixelRemasterStatus: 'Omitted from Pixel Remaster',
-    details: 'PSP adds a timed puzzle dungeon inside Chaos Shrine where players sacrifice battle commands for extra time to break Blue/Red Seals, culminating in 8 forms of superboss Chronodia (Bestiary #196–#203) dropping unique ultimate gear (Maximillian, Barbarian’s Sword, Lordly Robes, etc.).',
+    editions: 'PSP 20th Anniversary, Delisted iOS / WP & JP 3DS (Not GBA)',
+    pixelRemasterStatus: 'Omitted from Pixel Remaster, GBA & Old 2012 Android',
+    details: 'PSP (and the delisted iOS/Windows Phone and Japan 3DS ports) adds a timed 30-puzzle dungeon hidden behind the north wall of the ruined Chaos Shrine (where you fought Garland). Sacrifice abilities at Light of Time orbs for countdown time to break Blue or Red Seals across 7–13 trial floors, culminating in 8 Chronodia variants (Bestiary #196–#203) with 100% drops including Maximillian, Barbarian’s Sword, Master Shield, and Lordly Robes.',
   },
   {
     id: 'delta-ribbons-and-gear',

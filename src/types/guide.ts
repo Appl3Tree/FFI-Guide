@@ -5,7 +5,8 @@ export type ActiveView =
   | 'magic'
   | 'party'
   | 'bestiary'
-  | 'achievements';
+  | 'achievements'
+  | 'legacy-bonus';
 
 export type PlaystyleMode = 'story' | 'platinum' | '100%';
 export type GuideTheme = 'dark' | 'light';
@@ -331,11 +332,127 @@ export interface EditionDeltaEntry {
   comparisonTable?: readonly EditionDeltaComparisonRow[];
 }
 
+export interface LegacyEditionMatrixRow {
+  edition: string;
+  soulOfChaos: boolean;
+  labyrinthOfTime: boolean;
+  note: string;
+}
+
+export interface LegacyRuleNote {
+  id: string;
+  title: string;
+  detail: string;
+}
+
+export interface SoulOfChaosSpecialFloor {
+  name: string;
+  spoilerName?: string;
+  chests: string;
+  summary: string;
+}
+
+export interface SoulOfChaosBoss {
+  id: string;
+  bestiaryNo: string;
+  name: string;
+  cameoGame: 'FF III' | 'FF IV' | 'FF V' | 'FF VI';
+  floorAndRule: string;
+  hp: string;
+  statsSummary: string;
+  weaknesses: string;
+  resistances: string;
+  signatureMoves: string;
+  strategy: string;
+  guaranteedDrop: string;
+  oneTimeChest?: string;
+  sourceCaveat?: string;
+}
+
+export interface SoulOfChaosDungeon {
+  id: string;
+  name: string;
+  element: 'earth' | 'fire' | 'water' | 'wind';
+  cameoLabel: string;
+  floors: number;
+  overworldLocation: string;
+  unlockTrigger: string;
+  perRunBossRule: string;
+  minRunsForAllBosses: number;
+  oneTimeBossChest: string;
+  standoutTreasures: readonly string[];
+  specialFloors: readonly SoulOfChaosSpecialFloor[];
+  bugWarning?: string;
+  bosses: readonly SoulOfChaosBoss[];
+}
+
+export type LabyrinthFloorGroup =
+  | 'Modern Maze'
+  | 'Medieval Dungeon'
+  | 'Ancient Catacomb'
+  | 'Primeval Pit'
+  | 'Original Chaos'
+  | 'Netherworld Crypt';
+
+export interface LabyrinthChallenge {
+  id: string;
+  number: number;
+  name: string;
+  floorGroup: LabyrinthFloorGroup;
+  maxSacrifices: number;
+  tip: string;
+  oneTimeChests?: string;
+  warning?: string;
+}
+
+export interface ChronodiaVariant {
+  id: string;
+  bestiaryNo: string;
+  formLabel: string;
+  attachmentsSafe: string;
+  attachmentsSpoiler?: string;
+  shortestRoute: string;
+  classicRoute?: string;
+  hp: string;
+  statsSummary: string;
+  addedMoves: string;
+  guaranteedDrop: string;
+  dropStats: string;
+  sourceCaveat?: string;
+}
+
+export type LegacyGearKind = 'Weapon' | 'Body Armor' | 'Shield' | 'Helm' | 'Gloves';
+export type LegacyGearSource =
+  | 'Earthgift Shrine'
+  | 'Hellfire Chasm'
+  | 'Lifespring Grotto'
+  | 'Whisperwind Cove'
+  | 'Labyrinth of Time';
+
+export interface LegacyExclusiveGear {
+  id: string;
+  name: string;
+  kind: LegacyGearKind;
+  source: LegacyGearSource;
+  editionAvailability: 'GBA / PSP / Old iOS / WP / JP 3DS' | 'PSP / Old iOS / WP / JP 3DS Only';
+  acquisition: string;
+  statsAndEffect: string;
+  eligibleClasses: string;
+  caveat?: string;
+}
+
 export interface SearchResultItem {
   id: string;
   title: string;
   subtitle: string;
-  category: 'Walkthrough' | 'Bestiary' | 'Magic' | 'Chests & Gear' | 'Party & Jobs' | 'Achievements';
+  category:
+    | 'Walkthrough'
+    | 'Bestiary'
+    | 'Magic'
+    | 'Chests & Gear'
+    | 'Party & Jobs'
+    | 'Achievements'
+    | 'Legacy Bonus';
   view: ActiveView;
   targetId: string;
   keywords: string;

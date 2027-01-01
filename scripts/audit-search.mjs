@@ -20,28 +20,38 @@ async function loadTsModule(relPath) {
   return import(dataUrl);
 }
 
-const [searchMod, walkthroughMod, bestiaryMod, equipMod] = await Promise.all([
+const [searchMod, walkthroughMod, bestiaryMod, equipMod, legacyMod] = await Promise.all([
   loadTsModule('src/lib/search.ts'),
   loadTsModule('src/data/walkthrough.ts'),
   loadTsModule('src/data/bestiary.ts'),
   loadTsModule('src/data/equipmentAndChests.ts'),
+  loadTsModule('src/data/legacyBonusDungeons.ts'),
 ]);
 
 const { buildSearchIndex, searchGuide } = searchMod;
 const { WALKTHROUGH_STEPS } = walkthroughMod;
 const { BESTIARY } = bestiaryMod;
 const { CHEST_LOCATIONS } = equipMod;
+const { SOUL_OF_CHAOS_DUNGEONS, CHRONODIA_VARIANTS } = legacyMod;
 
 const safeIndex = buildSearchIndex(true);
 const fullIndex = buildSearchIndex(false);
 
 assert.equal(safeIndex.length, fullIndex.length, 'Safe and full search indices must have equal cardinality');
 
-// 1. All 6 categories populated & zero duplicate search IDs
+// 1. All 7 categories populated (6 core PR + fenced Legacy Bonus) & zero duplicate search IDs
 const categories = new Set(safeIndex.map((item) => item.category));
 assert.deepEqual(
   [...categories].sort(),
-  ['Achievements', 'Bestiary', 'Chests & Gear', 'Magic', 'Party & Jobs', 'Walkthrough'],
+  [
+    'Achievements',
+    'Bestiary',
+    'Chests & Gear',
+    'Legacy Bonus',
+    'Magic',
+    'Party & Jobs',
+    'Walkthrough',
+  ],
 );
 const seenIds = new Set();
 for (const item of safeIndex) {
@@ -82,6 +92,18 @@ for (const entry of BESTIARY) {
 for (const loc of CHEST_LOCATIONS) {
   if (loc.spoilerName) {
     redactedTerms.push(loc.spoilerName);
+  }
+}
+for (const dungeon of SOUL_OF_CHAOS_DUNGEONS) {
+  for (const floor of dungeon.specialFloors) {
+    if (floor.spoilerName) {
+      redactedTerms.push(floor.spoilerName);
+    }
+  }
+}
+for (const variant of CHRONODIA_VARIANTS) {
+  if (variant.attachmentsSpoiler) {
+    redactedTerms.push(variant.attachmentsSpoiler);
   }
 }
 
@@ -167,6 +189,21 @@ assert.ok(searchGuide('Flare', true).some((r) => r.targetId === 'spell-black-8-f
 assert.ok(searchGuide('Hidden Game', true).some((r) => r.targetId === 'ach-hidden-game'));
 assert.ok(searchGuide("Giant's Gloves", true).some((r) => r.targetId === 'gear-giants-gloves'));
 
+// 6. Legacy Edition Bonus Dungeons search probes (spoiler-safe & full)
+assert.ok(searchGuide('Earthgift Shrine', true).some((r) => r.targetId === 'soc-earthgift-shrine'));
+assert.ok(searchGuide('Whisperwind Cove', true).some((r) => r.targetId === 'soc-whisperwind-cove'));
+assert.ok(searchGuide('Shinryu', true).some((r) => r.targetId === 'soc-boss-shinryu'));
+assert.ok(searchGuide('Chronodia', true).some((r) => r.targetId === 'chronodia-203'));
+assert.ok(searchGuide("Barbarian's Sword", true).some((r) => r.targetId === 'legacy-gear-barbarians-sword' || r.targetId === 'chronodia-203'));
+assert.ok(searchGuide('Slay or Be Slain', true).some((r) => r.targetId === 'lot-trial-25'));
+assert.ok(searchGuide("Angel's Ring", true).some((r) => r.view === 'legacy-bonus'));
+const safeChronodia203 = safeIndex.find((r) => r.targetId === 'chronodia-203');
+assert.ok(safeChronodia203, 'Missing chronodia-203 in safe index');
+assert.ok(
+  !safeChronodia203.keywords.toLowerCase().includes("chaos's head"),
+  'chronodia-203 leaked Chaos head in spoilerSafe=true!',
+);
+
 console.log(
-  `[audit-search] PASS — ${safeIndex.length} indexed items across 6 categories, zero spoiler leaks in spoilerSafe=true, all spoiler & player queries verified.`,
+  `[audit-search] PASS — ${safeIndex.length} indexed items across 7 categories (6 core PR + fenced Legacy Bonus), zero spoiler leaks in spoilerSafe=true, all spoiler & player queries verified.`,
 );

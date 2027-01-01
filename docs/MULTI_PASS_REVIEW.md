@@ -106,3 +106,16 @@ Run the full verification suite once all parallel remediation slices are integra
 3. `npm test` — unit & security regression tests (`storage`, `syncEngine`, `companionMode`).
 4. `node scripts/audit-data.mjs && node scripts/audit-missables.mjs && node scripts/audit-search.mjs` — verify 249 chests, 128 bestiary, 64 spells, 116 encyclopedia items, gate release invariant, and zero spoiler leaks (including `'Present & Past'`, `'Finale Past'`, `'Rematch'`).
 5. Headless Chromium QA across Light/Dark themes and desktop/320px viewports — verify zero inline `style=`, zero SVG legend overlap, modal focus trap/Escape/restoration, roving tablist/radiogroup keyboard nav, and `SpoilerText` contrast inside `.ff-window-header`.
+
+---
+
+## T3-01 Legacy Bonus Dungeons — Independent Multi-Pass Review & Remediation (`FF1T301Reviewer` + `FF1T301SecReviewer`)
+
+| Pass | Severity | Issue | Remediation & Verification |
+|---|---|---|---|
+| Pass 2 (Ground-Truth Accuracy) | **High** | `LegacyBonusView.tsx` & `legacyBonusDungeons.ts` claimed spell-casting gear still worked when the full `Item` command was sacrificed/sealed (only `Magic`, `Recovery items`, or `Attack items` leave Battle `Item` gear usable). | Corrected both `LegacyBonusView.tsx:631` and `legacyBonusDungeons.ts:636` to state that sacrificing/sealing `Item` disables the entire `Item` menu including spell-casting gear. |
+| Pass 4 (Storage Security) | **Medium** | `legacyBonusStorage.ts` used an unbounded regex instead of a strict 24-ID allowlist and lacked a payload byte cap / `isPlainRecord` guard. | Replaced with explicit 24-ID `ALLOWED_LEGACY_BOSS_IDS` `ReadonlySet` (verified 1:1 against `ALL_LEGACY_BOSS_IDS` in `audit-data.mjs` and Vitest), `MAX_LEGACY_STORAGE_BYTES = 4096`, `isPlainRecord`, consistent `Object.create(null)` returns, cross-tab `storage` sync, and dedicated security/resilience unit tests. |
+| Pass 1 & Pass 6 (Deep-Link & A11y) | **Medium (×2)** | `scrollIntoView({ block: 'center' })` overshot tall `#soul-of-chaos` / `#labyrinth-of-time` / `#soc-*` containers; `#lot-trials-panel` unmounted on 0-match trial filters leaving dangling `aria-controls`. | Used `block: isSectionContainer ? 'start' : 'center'` (`LegacyBonusView.tsx:155-168`) and wrapped both empty/populated trial branches inside `<div id="lot-trials-panel">` (`LegacyBonusView.tsx:801-839`); verified `danglingAriaControls: []` in Chromium. |
+| Pass 2, Pass 3 & Pass 6 (UX / Spoiler Polish) | **Low (×7)** | `<select>` used `.ff-input` (`width: 100%`) instead of `.ff-select`; selected shrine button stripped `.ff-btn-navy` border with `border-transparent`; Soul of Chaos gear omitted `WP / JP 3DS`; `"present-day Chaos Shrine"` hinted at time travel + said `"north"` instead of `"northwest"`; `SpoilerText` needed key-bound reset + global-toggle re-hide; `audit-search.mjs` needed dynamic legacy spoiler harvesting. | Switched selects to `.ff-select`, removed `border-transparent`, aligned `editionAvailability` to `'GBA / PSP / Old iOS / WP / JP 3DS'`, updated Chaos Shrine wording to `"ruined Chaos Shrine northwest of Cornelia (where you fought Garland)"`, hardened `SpoilerText` (`revealedKey` + `!spoilerSafe` reset + `key={currentStep.id}`), and dynamically harvested legacy spoiler fields in `audit-search.mjs`. |
+
+**T3-01 Final Verdict:** **0 Critical · 0 High · 0 Medium · 0 Low unresolved findings.**

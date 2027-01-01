@@ -8,6 +8,12 @@ import {
   SPELL_CASTING_GEAR,
 } from '../data/equipmentAndChests';
 import { ITEMS_ENCYCLOPEDIA } from '../data/itemsEncyclopedia';
+import {
+  CHRONODIA_VARIANTS,
+  LABYRINTH_CHALLENGES,
+  LEGACY_EXCLUSIVE_GEAR,
+  SOUL_OF_CHAOS_DUNGEONS,
+} from '../data/legacyBonusDungeons';
 import { MAGIC_SPELLS, TOWN_SHOPS } from '../data/magicAndShops';
 import { WALKTHROUGH_STEPS } from '../data/walkthrough';
 
@@ -283,6 +289,75 @@ function createSearchItems(spoilerSafe: boolean): SearchResultItem[] {
       view: 'achievements',
       targetId: delta.id,
       keywords: `${delta.title} ${delta.editions} ${delta.pixelRemasterStatus} ${delta.details} gba psp dawn of souls 20th anniversary edition difference`,
+    });
+  }
+
+  // 7. Fenced Legacy Edition Bonus Dungeons (GBA Soul of Chaos + PSP Labyrinth of Time)
+  for (const dungeon of SOUL_OF_CHAOS_DUNGEONS) {
+    const floorNames = dungeon.specialFloors
+      .map((f) => pickText(f.name, f.spoilerName, spoilerSafe))
+      .join(' ');
+    items.push({
+      id: `search-legacy-${dungeon.id}`,
+      title: `${dungeon.name} (${dungeon.floors}F · Legacy GBA/PSP)`,
+      subtitle: `${dungeon.cameoLabel} · Unlocks: ${dungeon.unlockTrigger}`,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: dungeon.id,
+      keywords: `${dungeon.name} ${dungeon.cameoLabel} ${dungeon.overworldLocation} ${dungeon.unlockTrigger} ${dungeon.oneTimeBossChest} ${floorNames} soul of chaos gba psp bonus dungeon dawn of souls`,
+    });
+
+    for (const boss of dungeon.bosses) {
+      items.push({
+        id: `search-legacy-${boss.id}`,
+        title: `#${boss.bestiaryNo} ${boss.name} (${dungeon.name})`,
+        subtitle: `Legacy GBA/PSP Boss · HP ${boss.hp} · Drop: ${boss.guaranteedDrop}`,
+        category: 'Legacy Bonus',
+        view: 'legacy-bonus',
+        targetId: boss.id,
+        keywords: `${boss.name} ${boss.bestiaryNo} ${boss.cameoGame} ${dungeon.name} ${boss.weaknesses} ${boss.signatureMoves} ${boss.guaranteedDrop} ${boss.oneTimeChest ?? ''} soul of chaos boss gba psp`,
+      });
+    }
+  }
+
+  for (const variant of CHRONODIA_VARIANTS) {
+    const attachments = pickText(
+      variant.attachmentsSafe,
+      variant.attachmentsSpoiler,
+      spoilerSafe,
+    );
+    items.push({
+      id: `search-legacy-${variant.id}`,
+      title: `#${variant.bestiaryNo} ${variant.formLabel} (Labyrinth of Time)`,
+      subtitle: `Legacy PSP/iOS · HP ${variant.hp} · Drop: ${variant.guaranteedDrop}`,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: variant.id,
+      keywords: `${variant.formLabel} chronodia ${variant.bestiaryNo} ${attachments} ${variant.shortestRoute} ${variant.addedMoves} ${variant.guaranteedDrop} ${variant.dropStats} labyrinth of time psp blue seal red seal`,
+    });
+  }
+
+  for (const trial of LABYRINTH_CHALLENGES) {
+    items.push({
+      id: `search-legacy-${trial.id}`,
+      title: `Trial #${trial.number}: ${trial.name}`,
+      subtitle: `Labyrinth of Time · ${trial.floorGroup} (Max ${trial.maxSacrifices} sacrifices)`,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: trial.id,
+      keywords: `${trial.name} ${trial.floorGroup} ${trial.tip} ${trial.oneTimeChests ?? ''} ${trial.warning ?? ''} labyrinth of time puzzle trial psp`,
+    });
+  }
+
+  for (const gear of LEGACY_EXCLUSIVE_GEAR) {
+    items.push({
+      id: `search-legacy-${gear.id}`,
+      title: `${gear.name} (${gear.source})`,
+      subtitle: `Legacy ${gear.kind} · ${gear.editionAvailability}`,
+      category: 'Legacy Bonus',
+      view: 'legacy-bonus',
+      targetId: gear.id,
+      keywords: `${gear.name} ${gear.kind} ${gear.source} ${gear.acquisition} ${gear.statsAndEffect} ${gear.eligibleClasses} ${gear.caveat ?? ''} legacy bonus gear gba psp`,
     });
   }
 

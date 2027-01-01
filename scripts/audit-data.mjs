@@ -28,6 +28,8 @@ const [
   equipMod,
   achMod,
   progressMod,
+  legacyMod,
+  legacyStorageMod,
 ] = await Promise.all([
   loadTsModule('src/data/walkthrough.ts'),
   loadTsModule('src/data/bestiary.ts'),
@@ -36,6 +38,8 @@ const [
   loadTsModule('src/data/equipmentAndChests.ts'),
   loadTsModule('src/data/achievementsAndEditions.ts'),
   loadTsModule('src/data/progressIds.ts'),
+  loadTsModule('src/data/legacyBonusDungeons.ts'),
+  loadTsModule('src/lib/legacyBonusStorage.ts'),
 ]);
 
 const { WALKTHROUGH_STEPS, WALKTHROUGH_BY_ID } = walkthroughMod;
@@ -53,6 +57,16 @@ const {
 } = equipMod;
 const { ACHIEVEMENTS, ACHIEVEMENT_BY_ID, EDITION_DELTAS } = achMod;
 const { ALL_PROGRESS_IDS, PROGRESS_LABELS, getPlaystyleIds } = progressMod;
+const {
+  LEGACY_EDITION_MATRIX,
+  SOUL_OF_CHAOS_DUNGEONS,
+  LABYRINTH_SACRIFICE_OPTIONS,
+  LABYRINTH_FLOOR_GROUPS,
+  LABYRINTH_CHALLENGES,
+  CHRONODIA_VARIANTS,
+  LEGACY_EXCLUSIVE_GEAR,
+  ALL_LEGACY_BOSS_IDS,
+} = legacyMod;
 
 // 1. Bestiary: exact 128 sequential entries (#001 -> #128) with complete combat stats,
 //    separated elementalResistances vs statusImmunities, and valid drops[]
@@ -421,7 +435,12 @@ assert.ok(
   'delta-15-puzzle must include structured legacy timed prize tier comparison table vs PR no-timer/no-prize',
 );
 
-// 7. Progress IDs uniqueness & playstyle monotonicity
+// 7. Progress IDs uniqueness, exact 296 True 100% / 312 total Pixel Remaster invariant & playstyle monotonicity
+assert.equal(
+  ALL_PROGRESS_IDS.length,
+  312,
+  `Pixel Remaster ALL_PROGRESS_IDS must stay at 312 (296 True 100% + 16 optional spells), got ${ALL_PROGRESS_IDS.length}`,
+);
 const uniqueProgressIds = new Set(ALL_PROGRESS_IDS);
 assert.equal(uniqueProgressIds.size, ALL_PROGRESS_IDS.length, 'Duplicate IDs found in ALL_PROGRESS_IDS');
 for (const id of ALL_PROGRESS_IDS) {
@@ -430,11 +449,43 @@ for (const id of ALL_PROGRESS_IDS) {
 const storyIds = getPlaystyleIds('story');
 const platIds = getPlaystyleIds('platinum');
 const fullIds = getPlaystyleIds('100%');
+assert.equal(
+  fullIds.length,
+  296,
+  `Pixel Remaster True 100% playstyle ID count must stay at 296, got ${fullIds.length}`,
+);
 assert.ok(
   storyIds.length < platIds.length && platIds.length < fullIds.length && fullIds.length <= ALL_PROGRESS_IDS.length,
   `Expected story (${storyIds.length}) < platinum (${platIds.length}) < 100% (${fullIds.length}) <= all (${ALL_PROGRESS_IDS.length})`,
 );
 
+// 8. Fenced Legacy Edition Bonus Dungeons (GBA Soul of Chaos + PSP Labyrinth of Time) — strictly isolated from 296 PR IDs
+assert.equal(LEGACY_EDITION_MATRIX.length, 6, `Expected 6 edition matrix rows, got ${LEGACY_EDITION_MATRIX.length}`);
+assert.equal(SOUL_OF_CHAOS_DUNGEONS.length, 4, `Expected 4 Soul of Chaos dungeons, got ${SOUL_OF_CHAOS_DUNGEONS.length}`);
+const socFloorSum = SOUL_OF_CHAOS_DUNGEONS.reduce((s, d) => s + d.floors, 0);
+assert.equal(socFloorSum, 75, `Expected 5+10+20+40=75 Soul of Chaos floors, got ${socFloorSum}`);
+const socBossCount = SOUL_OF_CHAOS_DUNGEONS.reduce((s, d) => s + d.bosses.length, 0);
+assert.equal(socBossCount, 16, `Expected 16 Soul of Chaos bosses, got ${socBossCount}`);
+assert.equal(LABYRINTH_SACRIFICE_OPTIONS.length, 14, `Expected 14 Labyrinth sacrifice options, got ${LABYRINTH_SACRIFICE_OPTIONS.length}`);
+assert.equal(LABYRINTH_FLOOR_GROUPS.length, 6, `Expected 6 Labyrinth floor groups, got ${LABYRINTH_FLOOR_GROUPS.length}`);
+assert.equal(LABYRINTH_CHALLENGES.length, 30, `Expected 30 Labyrinth challenges, got ${LABYRINTH_CHALLENGES.length}`);
+assert.equal(CHRONODIA_VARIANTS.length, 8, `Expected 8 Chronodia variants (#196-#203), got ${CHRONODIA_VARIANTS.length}`);
+assert.ok(LEGACY_EXCLUSIVE_GEAR.length >= 30, `Expected >= 30 legacy exclusive gear items, got ${LEGACY_EXCLUSIVE_GEAR.length}`);
+assert.equal(ALL_LEGACY_BOSS_IDS.length, 24, `Expected 24 optional local legacy boss IDs, got ${ALL_LEGACY_BOSS_IDS.length}`);
+assert.deepEqual(
+  [...legacyStorageMod.ALLOWED_LEGACY_BOSS_IDS].sort(),
+  [...ALL_LEGACY_BOSS_IDS].sort(),
+  'ALLOWED_LEGACY_BOSS_IDS in legacyBonusStorage.ts must match ALL_LEGACY_BOSS_IDS 1:1',
+);
+for (const legacyId of [
+  ...SOUL_OF_CHAOS_DUNGEONS.map((d) => d.id),
+  ...ALL_LEGACY_BOSS_IDS,
+  ...LABYRINTH_CHALLENGES.map((c) => c.id),
+  ...LEGACY_EXCLUSIVE_GEAR.map((g) => g.id),
+]) {
+  assert.ok(!uniqueProgressIds.has(legacyId), `Legacy ID '${legacyId}' collided with canonical Pixel Remaster ALL_PROGRESS_IDS`);
+}
+
 console.log(
-  `[audit-data] PASS — 18 steps (249 chests), 17 chest locations (249 chests / 27 Mystic Key), 128 bestiary (${totalBestiaryDrops} drops), ${ITEMS_ENCYCLOPEDIA.length} encyclopedia items (${itemCategoryCounts.weapon} weapons / ${itemCategoryCounts.armor} armor / ${itemCategoryCounts.consumable} consumables / ${itemCategoryCounts['key-item']} key items), 64 spells (48 recommended) across 9 shops (8 towns + Caravan w/ Inn & Sanctuary), 12 enriched spell gear, 6 structured jobs (spell/weapon/armor matrices + ${MONK_UNARMED_FORMULAS.length} Monk formulas + ${PR_CORE_MECHANICS.length} PR mechanics), 4 presets, 24 achievements (23 Xbox), ${ALL_PROGRESS_IDS.length} unique progress IDs.`,
+  `[audit-data] PASS — 18 steps (249 chests), 17 chest locations (249 chests / 27 Mystic Key), 128 bestiary (${totalBestiaryDrops} drops), ${ITEMS_ENCYCLOPEDIA.length} encyclopedia items (${itemCategoryCounts.weapon} weapons / ${itemCategoryCounts.armor} armor / ${itemCategoryCounts.consumable} consumables / ${itemCategoryCounts['key-item']} key items), 64 spells (48 recommended) across 9 shops (8 towns + Caravan w/ Inn & Sanctuary), 12 enriched spell gear, 6 structured jobs (spell/weapon/armor matrices + ${MONK_UNARMED_FORMULAS.length} Monk formulas + ${PR_CORE_MECHANICS.length} PR mechanics), 4 presets, 24 achievements (23 Xbox), ${ALL_PROGRESS_IDS.length} unique progress IDs, plus fenced Legacy Bonus (4 Soul of Chaos dungeons / 16 bosses + 30 Labyrinth trials / 8 Chronodia variants / ${LEGACY_EXCLUSIVE_GEAR.length} gear).`,
 );
